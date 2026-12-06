@@ -1,0 +1,4 @@
+evtx>=0.17.0
+python-evtx>=0.8.1
+pandas
+pytest

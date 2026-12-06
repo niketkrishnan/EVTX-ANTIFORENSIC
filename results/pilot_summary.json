@@ -1,0 +1,26 @@
+[
+  {
+    "corpus": "evtx-attack-samples",
+    "files_total": 278,
+    "files_failed_to_open": 0,
+    "records_total": 37364,
+    "records_with_illegal_chars": 0,
+    "records_parse_error": 0
+  },
+  {
+    "corpus": "evtx-baseline-win7x86",
+    "files_total": 129,
+    "files_failed_to_open": 0,
+    "records_total": 130028,
+    "records_with_illegal_chars": 0,
+    "records_parse_error": 0
+  },
+  {
+    "corpus": "rust-evtx-damaged-samples",
+    "files_total": 37,
+    "files_failed_to_open": 0,
+    "records_total": 100429,
+    "records_with_illegal_chars": 1,
+    "records_parse_error": 5
+  }
+]

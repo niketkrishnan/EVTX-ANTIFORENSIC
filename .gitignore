@@ -1,0 +1,22 @@
+# Rule 11: no raw corpora, disk images, or secrets in git -- manifests only.
+data/evtx-attack-samples/
+data/evtx-baseline/
+data/corpora_raw/
+data/rust-evtx-repo/
+data/ledger/*.evtx
+# Per-record pilot outputs are large (tens of MB) and regenerable from the
+# manifests + scripts/make_manifest.py + src/pilot/normalize.py; keep the
+# small summary JSON but not the bulk CSVs.
+results/*_records.csv
+
+# Python / Rust environment (reproduced via env/requirements.lock.txt + Dockerfile)
+env/venv/
+env/cargo_evtx/
+__pycache__/
+*.pyc
+.cargo/
+
+# Never commit anything that looks like a secret
+*.pem
+*.key
+.env
