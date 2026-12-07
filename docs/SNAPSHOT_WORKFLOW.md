@@ -45,3 +45,24 @@ currently a documented TODO, not yet implemented).
 
 **Status: T-2 done**, with this limitation documented rather than silently assumed
 to be covered.
+
+## Snapshots capture settings, not just disk state (found 7 Dec 2026)
+
+A shared folder (used to transfer scripts from WSL into the VM) was added to the
+VM's settings **after** `clean-baseline-auditing-confirmed` was taken. Restoring
+to that snapshot made the shared folder vanish -- not a bug, this is how
+VirtualBox snapshots work: they capture the VM's *settings* (including shared
+folders) as they were at that exact moment, not just the virtual disk.
+
+**Fix adopted**: take a new child snapshot, `clean-baseline-with-shared-folder`,
+off the current state once the shared folder is re-added. Nothing else about the
+environment changes -- same OS, same audit configuration, same everything verified
+in `docs/LAB_ENVIRONMENT.md` -- so this doesn't reopen P0-2's verification. **Use
+`clean-baseline-with-shared-folder` as the restore point for all Phase T work going
+forward**, not the original snapshot (which stays as the pure audit-verified
+reference point, untouched).
+
+General lesson for later snapshots: any VM-settings change (shared folders,
+network adapter type, attached ISOs, etc.) made after a snapshot is taken will
+revert on restore to that snapshot. If a future change needs to persist across
+restores, take a new snapshot after making it.
