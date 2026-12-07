@@ -27,18 +27,30 @@
     JSON itself is small and fine to commit).
 
 .NOTES
-    STATUS: written but UNTESTED -- there is no Windows environment available
-    to the Claude session that wrote this. Run it on the actual lab VM and
-    report back exactly what happens, including any error, per the project's
-    "NK runs everything himself, double-verified" approach. Likely rough edges:
-    - `eventcreate` writes to the Application log only and needs a registered
-      event source; the script registers one if missing, but if that fails
-      (e.g. insufficient privilege despite being Administrator), that's a real
-      finding to report, not something to silently work around.
-    - Get-WinEvent immediately after eventcreate/other actions: there is no
-      documented guarantee of zero latency between an event being written and
-      it being queryable. The script retries briefly; if it still doesn't find
-      an event, that's logged as a gap in the output, not swallowed.
+    v0.2 (7 Dec 2026): v0.1's event-matching was WRONG -- it accepted the
+    first Get-WinEvent result for a given LogName+EventId regardless of
+    whether it was actually caused by this script's own action. On the VM's
+    first real test run, this silently returned stale events baked into the
+    snapshot from earlier manual P0-2 verification (e.g. a service-install
+    marker returned "P0TestSvc" from hours earlier, not the "LedgerSvc0001"
+    this run actually created), with the script reporting "0 gaps" the whole
+    time. See docs/DECISIONS.md D-006 for the full root-cause.
+
+    Fix: before each action, record the current max RecordId for that
+    LogName+EventId combination. After the action, only accept an event that
+    is BOTH newer (higher RecordId) than that baseline AND contains the
+    specific unique marker text this run generated (username, service name,
+    task name, or the LEDGER-MARKER-<id> string embedded in the process
+    command line). An event matching on ID alone is not enough evidence it's
+    ours -- Windows generates background events of these same types
+    constantly (scheduled housekeeping tasks, unrelated process creation).
+
+    STATUS: v0.2 is also UNTESTED on real Windows -- there is no Windows
+    environment available to the Claude session that wrote this. Please run
+    it and report back exactly what happens, including the full output JSON,
+    before this is trusted. In particular check: does "gaps" stay empty, and
+    this time does every entry's raw_message_excerpt actually contain the
+    expected Ledger* name or LEDGER-MARKER- string?
 #>
 
 [CmdletBinding()]
@@ -57,33 +69,67 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$generatorVersion = "Generate-Ledger.ps1 v0.1"
+$generatorVersion = "Generate-Ledger.ps1 v0.2"
 $generatedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
 
 if (-not (Test-Path $OutputPath)) {
     New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
 }
 
-function Get-RecentEventSafe {
+function Get-CurrentMaxRecordId {
     <#
-        Wraps Get-WinEvent with a short retry loop, since there's no documented
-        guarantee an event is immediately queryable after the action that
-        creates it. Returns $null (not an exception) if nothing is found after
-        retrying -- the caller logs this as a gap rather than failing the whole run.
+        Current highest RecordId for this LogName+EventId combination, BEFORE
+        we act. -1 if none exist yet (first time this ID has ever occurred).
+        This is the baseline v0.2 compares against -- any event we accept
+        later must have a RecordId strictly greater than this.
+    #>
+    param(
+        [string]$LogName,
+        [int[]]$EventId
+    )
+    try {
+        $e = Get-WinEvent -FilterHashtable @{ LogName = $LogName; Id = $EventId } -MaxEvents 1 -ErrorAction Stop
+        if ($e) { return $e.RecordId }
+    } catch {
+        # No matching event has ever occurred on this system -- fine, baseline is -1.
+    }
+    return -1
+}
+
+function Get-FreshMarkerEvent {
+    <#
+        Only accepts an event that is BOTH newer than $AfterRecordId AND whose
+        Message contains $ContentMustMatch (a literal substring -- our marker
+        names/strings are plain text, not patterns needing escaping). Retries
+        briefly since there's no documented guarantee of zero latency between
+        an event being written and it being queryable. Returns $null (not an
+        exception, and NOT a stale fallback) if nothing matching is found
+        after retrying -- the caller logs this as a real gap.
     #>
     param(
         [string]$LogName,
         [int[]]$EventId,
-        [int]$MaxEvents = 5,
-        [int]$RetryCount = 5,
+        [long]$AfterRecordId,
+        [string]$ContentMustMatch,
+        [int]$MaxEvents = 30,
+        [int]$RetryCount = 10,
         [int]$RetryDelayMs = 500
     )
     for ($i = 0; $i -lt $RetryCount; $i++) {
+        $events = $null
         try {
             $events = Get-WinEvent -FilterHashtable @{ LogName = $LogName; Id = $EventId } -MaxEvents $MaxEvents -ErrorAction Stop
-            if ($events) { return $events }
         } catch {
-            # "No events were found" throws in some PS versions -- treat as "not yet", retry.
+            # "No events found" throws in some PS versions -- treat as "not yet", retry.
+        }
+        if ($events) {
+            $candidates = $events | Where-Object { $_.RecordId -gt $AfterRecordId }
+            if ($ContentMustMatch) {
+                $candidates = $candidates | Where-Object { $_.Message -like "*$ContentMustMatch*" }
+            }
+            if ($candidates) {
+                return ($candidates | Sort-Object RecordId -Descending | Select-Object -First 1)
+            }
         }
         Start-Sleep -Milliseconds $RetryDelayMs
     }
@@ -98,14 +144,16 @@ function Add-LedgerEntry {
         [string]$MarkerId,
         [string]$Category,
         [string]$LogName,
-        [object]$WinEvent
+        [object]$WinEvent,
+        [string]$ExpectedContent = $null
     )
     if ($null -eq $WinEvent) {
         $gaps.Add([PSCustomObject]@{
-            marker_id = $MarkerId
-            category  = $Category
-            log_name  = $LogName
-            note      = "No matching event found by Get-WinEvent after retrying -- NOT silently treated as success."
+            marker_id        = $MarkerId
+            category         = $Category
+            log_name         = $LogName
+            expected_content = $ExpectedContent
+            note             = "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
         })
         return
     }
@@ -132,47 +180,57 @@ for ($i = 1; $i -le $MarkerCount; $i++) {
     $seq = $i.ToString("D4")
     $markerBase = "$ScenarioId-$RunId-$seq"
 
-    # --- 1. Process creation (4688) ---
+    # --- 1. Process creation (4688) -- unique marker is the echoed string itself ---
     $markerId = "$markerBase-proc"
-    cmd.exe /c "echo LEDGER-MARKER-$markerId" | Out-Null
-    $evt = Get-RecentEventSafe -LogName "Security" -EventId 4688
-    Add-LedgerEntry -MarkerId $markerId -Category "process_creation" -LogName "Security" -WinEvent ($evt | Select-Object -First 1)
+    $markerToken = "LEDGER-MARKER-$markerId"
+    $baseline = Get-CurrentMaxRecordId -LogName "Security" -EventId 4688
+    cmd.exe /c "echo $markerToken" | Out-Null
+    $evt = Get-FreshMarkerEvent -LogName "Security" -EventId 4688 -AfterRecordId $baseline -ContentMustMatch $markerToken
+    Add-LedgerEntry -MarkerId $markerId -Category "process_creation" -LogName "Security" -WinEvent $evt -ExpectedContent $markerToken
 
     # --- 2. Account management (4720 create / 4726 delete) ---
-    $markerId = "$markerBase-acct"
-    $userName = "LedgerTest-$seq"
+    $userName = "LedgerTest$seq"  # SAM account name limit is 20 chars -- keep this short
+    $baseline = Get-CurrentMaxRecordId -LogName "Security" -EventId 4720
     net user $userName "TempPass123!" /add | Out-Null
-    $createEvt = Get-RecentEventSafe -LogName "Security" -EventId 4720
-    Add-LedgerEntry -MarkerId "$markerId-create" -Category "account_management" -LogName "Security" -WinEvent ($createEvt | Select-Object -First 1)
+    $createEvt = Get-FreshMarkerEvent -LogName "Security" -EventId 4720 -AfterRecordId $baseline -ContentMustMatch $userName
+    Add-LedgerEntry -MarkerId "$markerBase-acct-create" -Category "account_management" -LogName "Security" -WinEvent $createEvt -ExpectedContent $userName
+
+    $baseline = Get-CurrentMaxRecordId -LogName "Security" -EventId 4726
     net user $userName /delete | Out-Null
-    $deleteEvt = Get-RecentEventSafe -LogName "Security" -EventId 4726
-    Add-LedgerEntry -MarkerId "$markerId-delete" -Category "account_management" -LogName "Security" -WinEvent ($deleteEvt | Select-Object -First 1)
+    $deleteEvt = Get-FreshMarkerEvent -LogName "Security" -EventId 4726 -AfterRecordId $baseline -ContentMustMatch $userName
+    Add-LedgerEntry -MarkerId "$markerBase-acct-delete" -Category "account_management" -LogName "Security" -WinEvent $deleteEvt -ExpectedContent $userName
 
     # --- 3. Service install (7045) ---
-    $markerId = "$markerBase-svc"
-    $svcName = "LedgerSvc$seq"
+    $svcName = "LedgerSvc$seq-$RunId"
+    $baseline = Get-CurrentMaxRecordId -LogName "System" -EventId 7045
     sc.exe create $svcName binPath= "C:\Windows\System32\svchost.exe" start= demand | Out-Null
-    $evt = Get-RecentEventSafe -LogName "System" -EventId 7045
-    Add-LedgerEntry -MarkerId $markerId -Category "service_install" -LogName "System" -WinEvent ($evt | Select-Object -First 1)
+    $evt = Get-FreshMarkerEvent -LogName "System" -EventId 7045 -AfterRecordId $baseline -ContentMustMatch $svcName
+    Add-LedgerEntry -MarkerId "$markerBase-svc" -Category "service_install" -LogName "System" -WinEvent $evt -ExpectedContent $svcName
     sc.exe delete $svcName | Out-Null
 
     # --- 4. Scheduled task (4698 create / 4699 delete -- Security log, per D-005) ---
-    $markerId = "$markerBase-task"
-    $taskName = "LedgerTask$seq"
+    $taskName = "LedgerTask$seq-$RunId"
+    $baseline = Get-CurrentMaxRecordId -LogName "Security" -EventId 4698
     schtasks /create /tn $taskName /tr "cmd.exe" /sc once /st 23:59 /ru SYSTEM | Out-Null
-    $createEvt = Get-RecentEventSafe -LogName "Security" -EventId 4698
-    Add-LedgerEntry -MarkerId "$markerId-create" -Category "scheduled_task" -LogName "Security" -WinEvent ($createEvt | Select-Object -First 1)
+    $createEvt = Get-FreshMarkerEvent -LogName "Security" -EventId 4698 -AfterRecordId $baseline -ContentMustMatch $taskName
+    Add-LedgerEntry -MarkerId "$markerBase-task-create" -Category "scheduled_task" -LogName "Security" -WinEvent $createEvt -ExpectedContent $taskName
+
+    $baseline = Get-CurrentMaxRecordId -LogName "Security" -EventId 4699
     schtasks /delete /tn $taskName /f | Out-Null
-    $deleteEvt = Get-RecentEventSafe -LogName "Security" -EventId 4699
-    Add-LedgerEntry -MarkerId "$markerId-delete" -Category "scheduled_task" -LogName "Security" -WinEvent ($deleteEvt | Select-Object -First 1)
+    $deleteEvt = Get-FreshMarkerEvent -LogName "Security" -EventId 4699 -AfterRecordId $baseline -ContentMustMatch $taskName
+    Add-LedgerEntry -MarkerId "$markerBase-task-delete" -Category "scheduled_task" -LogName "Security" -WinEvent $deleteEvt -ExpectedContent $taskName
 
     # --- 5. Logon (4624) -- cannot force a fresh interactive logon from inside a
     # running session without logging the operator out, which would break the
     # rest of this script. Capture whatever the most recent 4624 is instead and
-    # flag this honestly rather than pretend it's a marker we controlled.
+    # say so honestly -- this is NOT a marker we caused, just the most recent
+    # logon at the time this script ran. No content-match is possible here.
     $markerId = "$markerBase-logon"
-    $evt = Get-RecentEventSafe -LogName "Security" -EventId 4624 -MaxEvents 1
-    Add-LedgerEntry -MarkerId $markerId -Category "logon" -LogName "Security" -WinEvent $evt
+    $evt = $null
+    try {
+        $evt = Get-WinEvent -FilterHashtable @{ LogName = "Security"; Id = 4624 } -MaxEvents 1 -ErrorAction Stop
+    } catch {}
+    Add-LedgerEntry -MarkerId $markerId -Category "logon" -LogName "Security" -WinEvent $evt -ExpectedContent "(none -- not a caused event, see script notes)"
 }
 
 # --- Environment capture ---
@@ -211,5 +269,5 @@ $ledger | ConvertTo-Json -Depth 10 | Out-File -FilePath $outFile -Encoding utf8
 
 Write-Host "Wrote $($preTamperingEvents.Count) ledger entries, $($gaps.Count) gaps, to $outFile"
 if ($gaps.Count -gt 0) {
-    Write-Warning "Some markers had no matching event found -- see the 'gaps' array in the output. This is real data, report it, don't ignore it."
+    Write-Warning "Some markers had no matching FRESH event found -- see the 'gaps' array in the output. This is real data, report it, don't ignore it."
 }
