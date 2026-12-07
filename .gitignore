@@ -20,3 +20,6 @@ __pycache__/
 *.pem
 *.key
 .env
+
+# Third-party binaries -- recorded by hash in docs/TOOLS.md, never committed
+evtx_dump
