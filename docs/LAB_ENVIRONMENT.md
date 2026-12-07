@@ -192,14 +192,18 @@ VBoxManage snapshot "<vm-name>" restore "clean-baseline-auditing-confirmed"
 Boot each time and spot-check (e.g. `systeminfo` matches step 3's recorded output,
 `auditpol /get /category:*` matches step 4's recorded output).
 
-```
-TODO (NK): take the snapshot now that steps 3-5 are confirmed; do the 3 restore
-attempts; record pass/fail and anything that differed from the recorded baseline
-(systeminfo output, auditpol output above).
-```
+**Confirmed (7 Dec 2026).** Snapshot `clean-baseline-auditing-confirmed` taken,
+then restored 3 times via VirtualBox GUI. All 3 restores: clean boot, no errors,
+and `systeminfo` + the relevant `auditpol` categories identical across all 3
+rounds and identical to the original baseline recorded above (OS Name/Version/
+Locale/Time Zone all exact matches; Logon, Process Creation, User Account
+Management, Security System Extension, Other Object Access Events all still
+Success and Failure).
 
 ## Done-when checklist (copy of the P0-2 row)
 
 - [x] Build recorded with a command output (step 3)
-- [ ] Snapshot can be taken and restored reliably (step 6) -- pending
+- [x] Snapshot can be taken and restored reliably (step 6) -- 3/3 identical restores
 - [x] Audit settings verified by generating a test event (step 5)
+
+**P0-2 is DONE.**
