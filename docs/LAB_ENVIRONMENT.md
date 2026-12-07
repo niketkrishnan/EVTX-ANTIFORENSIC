@@ -36,8 +36,18 @@ TODO (NK): which image did you pick, and why? -> add as `D-004` in DECISIONS.md.
   VirtualBox: Settings -> Network -> Attached to: "Host-only Adapter" (create one
   in File -> Host Network Manager if none exists yet).
 
-TODO (NK): record actual RAM/disk/network settings used, and VirtualBox version
-(`VBoxManage --version`).
+Network confirmed isolated (7 Dec 2026): switched to Host-only Adapter after initial
+install, guest got `192.168.56.105` with **no default gateway** -- VirtualBox's
+standard host-only range, confirmed no path out to the real network/internet.
+
+RAM/disk sizing and VirtualBox version: TODO (NK) -- not recorded during setup;
+low priority to backfill (doesn't affect any result), but note it if convenient.
+
+One real setup detour worth keeping as history: the first VirtualBox unattended
+install defaulted to **Windows Server 2022 Standard Evaluation (Server Core)** --
+command-line only, no GUI/Event Viewer. Rebuilt from scratch picking the
+**"(Desktop Experience)"** edition explicitly in VirtualBox's edition dropdown,
+which is what's documented below. See DECISIONS.md D-004.
 
 ## 3. Record the build (done-when: "Build recorded with a command output")
 
@@ -50,10 +60,14 @@ systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"System Locale" /C:"Time
 Get-Date
 ```
 
-Paste the raw output here:
+Raw output (7 Dec 2026):
 
 ```
-TODO (NK): paste systeminfo output
+OS Name:                   Microsoft Windows Server 2022 Standard Evaluation
+OS Version:                10.0.20348 N/A Build 20348
+System Locale:             en-us;English (United States)
+Time Zone:                 (UTC+05:30) Chennai, Kolkata, Mumbai, New Delhi
+Culture: 1033 en-US English (United States)
 ```
 
 ## 4. Enable auditing
@@ -93,12 +107,27 @@ Verify the policy actually took:
 auditpol /get /category:*
 ```
 
-Paste the full `auditpol /get /category:*` output here (this is the "audit settings
-verified" record, separate from the test-event verification in step 5):
+Confirmed (7 Dec 2026) via `auditpol /get /category:*`, relevant subcategories all
+set as intended:
 
 ```
-TODO (NK): paste auditpol /get /category:* output
+Logon/Logoff
+  Logon                                   Success and Failure
+  Logoff                                  Success and Failure
+Detailed Tracking
+  Process Creation                        Success and Failure
+Account Management
+  Security Group Management               Success and Failure
+  User Account Management                 Success and Failure
+System
+  Security System Extension               Success and Failure
+Object Access
+  Other Object Access Events              Success and Failure
 ```
+
+(Full category dump available in the commit history / session log if needed --
+only the subcategories this project touches are excerpted here to keep the file
+readable; everything else uses Windows' own defaults, untouched.)
 
 ## 5. Verify auditing works (done-when: "verified by generating a test event")
 
@@ -128,13 +157,20 @@ schtasks /delete /tn "P0TestTask" /f
 Get-WinEvent -LogName "Microsoft-Windows-TaskScheduler/Operational" -MaxEvents 10 | Format-List
 ```
 
-Paste confirmation (event IDs seen, or "nothing logged" if a category fails —
-that's useful information either way, log it in DECISIONS.md as a D-nnn if any
-category doesn't work as expected):
+**Confirmed (7 Dec 2026), all 5 categories, real events observed:**
 
-```
-TODO (NK): paste verification output per category
-```
+| Category | Event(s) seen | Notes |
+| --- | --- | --- |
+| Logon | 4624 | First attempts returned only SYSTEM/machine-account logons (type 5) -- not a failure, just which events happened to be most recent in a MaxEvents-limited query. |
+| Process creation + command line | 4688, full command line present | Confirmed directly in the first pass. |
+| Account management | 4720 (create), 4726 (delete) | Confirmed on `P0test` user. |
+| Service install | 7045 | Confirmed on `P0TestSvc`. VirtualBox Guest Additions driver installs showed up as unrelated 7045 noise in the same query window -- harmless, expected on any VM with Guest Additions. |
+| Scheduled task | **4698 (create), 4699 (delete) -- Security log, not TaskScheduler/Operational** | Real finding, not a mistake: `Microsoft-Windows-TaskScheduler/Operational` only logs task *execution* by default (event IDs like 100/102/200/201), not registration/deletion -- "All Tasks History" (which would add 106/141 there) is off by default in Windows. Task creation/deletion is instead audited via the Security log under "Other Object Access Events" as 4698/4699. First verification attempt checked the wrong log and got a false negative ("No events were found") before this was caught and corrected. See DECISIONS.md D-005. |
+
+This distinction matters beyond just passing P0-2: if Phase T's ledger or the
+disagreement-aware checker ever need to detect scheduled-task-based persistence
+or cleanup, the Security log (4698/4699) is the authoritative source, not the
+TaskScheduler operational log alone.
 
 ## 6. Snapshot and restore (done-when: "a snapshot can be taken and restored reliably")
 
@@ -157,11 +193,13 @@ Boot each time and spot-check (e.g. `systeminfo` matches step 3's recorded outpu
 `auditpol /get /category:*` matches step 4's recorded output).
 
 ```
-TODO (NK): 3 restore attempts, pass/fail each, anything that differed
+TODO (NK): take the snapshot now that steps 3-5 are confirmed; do the 3 restore
+attempts; record pass/fail and anything that differed from the recorded baseline
+(systeminfo output, auditpol output above).
 ```
 
 ## Done-when checklist (copy of the P0-2 row)
 
-- [ ] Build recorded with a command output (step 3)
-- [ ] Snapshot can be taken and restored reliably (step 6)
-- [ ] Audit settings verified by generating a test event (step 5)
+- [x] Build recorded with a command output (step 3)
+- [ ] Snapshot can be taken and restored reliably (step 6) -- pending
+- [x] Audit settings verified by generating a test event (step 5)
