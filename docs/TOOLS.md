@@ -14,7 +14,7 @@ need the student to do on a real machine. Independence notes matter for Phase V
 | EvtxECmd (Eric Zimmerman, .NET) | — | — | https://github.com/EricZimmerman/evtx/releases | — | — | — | Independent .NET implementation | **NOT ATTEMPTED** -- Windows/.NET tool, needs the Windows VM or a .NET runtime; out of scope for this Linux sandbox |
 | Velociraptor `carve_evtx` | — | — | https://github.com/Velocidex/velociraptor/pull/5063 | — | — | — | — | **NOT CHECKED** -- GitHub API rate-limited when attempted; student/next session should re-check PR merge status |
 | Invoke-Phant0m | — | — | public source (PowerShell) | — | — | — | — | **NOT ATTEMPTED** -- requires the Windows lab VM (P0-5) |
-| Mimikatz `event::clear` | — | — | official/public release | — | — | — | — | **NOT ATTEMPTED** -- requires explicit institution-policy confirmation before use (master doc Rule in Section 3 of execution instructions) and the Windows lab VM |
+| Mimikatz `event::clear` | 2.2.0 (20220919) | 2022-09-19 (official repo) | https://github.com/gentilkiwi/mimikatz | TODO (NK): hash the exact binary used and record it here | official/public release only (D-007) | `mimikatz.exe` then `event::clear /log:Security` (or target log) | Independent of all parser/recovery tools; this is the tampering technique, not a recovery tool | **IN SCOPE (D-007)**: official build, VM-only. Still NOT ATTEMPTED technically -- pending P0-5 VM run; confirm no newer official tag exists before running, and update this row + S-057 if so |
 
 ## Known environment constraint (log per Rule 12)
 
