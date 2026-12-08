@@ -1,6 +1,6 @@
-# Same Log, Different Answers: Parser Divergence and Version Drift in Windows EVTX Forensics
+# Erased but not gone: measuring what survives real Windows Event Log anti-forensic tampering
 
-*Master project document (reworked 6 Dec 2026). Status date: 6 Dec 2026. This revision replaces the earlier parser-divergence framing with an anti-forensic recoverability study after a full literature check (Section 3).*
+*Master project document (reworked 6 Dec 2026; title corrected 8 Dec 2026 -- the H1 above still read the old "Same Log, Different Answers / Parser Divergence" title from before the 6 Dec rework, see `docs/lit/CLAIMS_TO_VERIFY.md`). Status date: 6 Dec 2026. This revision replaces the earlier parser-divergence framing with an anti-forensic recoverability study after a full literature check (Section 3).*
 
 ---
 
@@ -228,7 +228,7 @@ A throwaway script compared three parsers on EVTX-ATTACK-SAMPLES (277 of 278 fil
 
 **Responsible disclosure:** if a tool is found to silently miss recoverable evidence it should reasonably flag, report this to the maintainer through their issue tracker before or alongside publication, and describe this process in the paper (this is exactly what Arctic Wolf's write-up recommended vendors do).
 
-## 12. Sources (selected; full register in the repository's `docs/SOURCES.md` and `docs/lit/`)
+## 12. Sources (selected; full register in `docs/SOURCES.md`; full literature-track deliverables -- matrix, search log, novelty assessment, claims, open questions -- added 8 Dec 2026 in `docs/lit/`, start at `docs/lit/SUMMARY.md`)
 
 - Arctic Wolf (Pixley, Draeger), "Windows Event Log Cleared? Think Outside the Box", 19 Nov 2026: https://arcticwolf.com/resources/blog/windows-event-log-cleared-think-outside-the-box/
 - NCC Group, "Export corrupts Windows Event Log files", 2019: https://www.nccgroup.com/research/export-corrupts-windows-event-log-files/
@@ -242,7 +242,7 @@ A throwaway script compared three parsers on EVTX-ATTACK-SAMPLES (277 of 278 fil
 - EVTX-ATTACK-SAMPLES: https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
 - Nextron evtx-baseline: https://github.com/NextronSystems/evtx-baseline
 - SSD/TRIM recoverability literature (validity-threat background): Hadi et al., arXiv 2307.10192; AUT thesis on TRIM/garbage collection and recoverability over time
-- NIST CFTT / forensic tool validation methodology background: see `docs/SOURCES.md` S-038 to S-041
+- NIST CFTT / forensic tool validation methodology background: see `docs/SOURCES.md` S-038 to S-041 (now resolved as four distinct papers, replacing the earlier single reserved placeholder)
 - Full search log, novelty table and corrections: `LITERATURE_CHECK_REPORT.md` (6 Dec 2026)
 
 ## 13. Immediate next actions (start of Week 1)
