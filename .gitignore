@@ -23,3 +23,7 @@ __pycache__/
 
 # Third-party binaries -- recorded by hash in docs/TOOLS.md, never committed
 evtx_dump
+
+# Third-party anti-forensic technique tools -- recorded by hash in docs/TOOLS.md,
+# never committed (this includes a real malware-flagged binary, mimikatz.exe)
+data/techniques/
