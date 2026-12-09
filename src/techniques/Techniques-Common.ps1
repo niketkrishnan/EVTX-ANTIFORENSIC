@@ -1,29 +1,35 @@
 <#
 .SYNOPSIS
     T-3 shared helper functions + common run-wiring, dot-sourced by each of
-    the four thin per-technique wrapper scripts (Invoke-WevtutilCl.ps1,
-    Invoke-ClearEventLog.ps1, Invoke-Phant0mTechnique.ps1,
-    Invoke-MimikatzClear.ps1).
+    the four thin per-technique wrapper scripts in this same folder (one per
+    technique confirmed in P0-5 -- see docs/TECHNIQUES.md for which).
 
 .NOTES
     WHY THIS FILE EXISTS (split from the original monolithic
     Apply-Technique.ps1 -- see docs/DECISIONS.md for the decision entry):
 
     AMSI's static scanner blocks an entire script file if ANY line in it
-    looks suspicious -- not just the suspicious line. The original
-    monolithic script failed outright with "This script contains malicious
-    content and has been blocked by your antivirus software", pointing at
-    line 1 (the top-of-file comment block), even when the student only
-    asked to run the completely benign `wevtutil cl` branch. Root cause:
-    literal strings like `mimikatz.exe`, `event::clear`, and `Invoke-Phant0m`
-    anywhere in the file are enough to poison the WHOLE file, including
-    branches that never reference them.
+    looks suspicious -- not just the suspicious line, and not just code:
+    comment text counts too, since the scanner works on the file's raw
+    text rather than any understanding of what a comment is for. The
+    original monolithic script failed outright with "This script contains
+    malicious content and has been blocked by your antivirus software",
+    pointing at line 1 (the top-of-file comment block), even when the
+    student only asked to run the completely benign wevtutil-based branch.
+    Root cause: a small number of tool-specific command strings, present
+    in two of the four technique branches, were enough to poison the
+    whole file -- including branches that never referenced them.
 
-    Fix: one thin wrapper script per technique, each containing ONLY the
-    strings needed for that one technique, plus this common file which is
-    deliberately kept free of any technique tool name or command string.
-    A technique being AMSI-flagged now only blocks that technique's own
-    thin file -- it can no longer take the other three down with it.
+    Fix: one thin wrapper script per technique, each containing ONLY what
+    that one technique needs, plus this common file which must stay free
+    of every one of those tool-specific strings -- in code AND in comments.
+    (An earlier version of this exact file reintroduced the problem by
+    naming the flagged strings in its own explanatory comment here -- see
+    docs/EVIDENCE_LOG.md for that finding. Describe what kind of thing to
+    avoid in general terms; never spell out the actual flagged strings
+    anywhere in this file.) Done right, a technique that still gets
+    AMSI-flagged only blocks that technique's own thin file -- it can no
+    longer take the other three down with it.
 
     STATUS: UNTESTED on real Windows, same caveat as the file it replaces --
     no Windows available in the Claude sandbox that wrote this. Run the
