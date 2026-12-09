@@ -52,13 +52,26 @@ $ErrorActionPreference = "Stop"
 
 $action = {
     param($TargetLog, $RepoRoot)
-    $mimikatzPath = Join-Path $RepoRoot "data\techniques\mimikatz\Win32\mimikatz.exe"
+    $mimikatzDir = Join-Path $RepoRoot "data\techniques\mimikatz\Win32"
+    $mimikatzPath = Join-Path $mimikatzDir "mimikatz.exe"
     if (-not (Test-Path $mimikatzPath)) {
         throw "Cannot find mimikatz.exe at $mimikatzPath -- check -RepoRoot and docs/TECHNIQUES.md for setup (Defender exclusions etc.)"
     }
-    # Non-interactive: args run in order, then exit so it doesn't hang waiting for more input.
-    $cmdArgs = "privilege::debug", "event::clear", "exit"
-    & $mimikatzPath $cmdArgs
+    # Mimikatz expects to find its own sibling files (mimidrv.sys, mimilib.dll,
+    # etc.) relative to its current directory. Launching it with a full path
+    # from a different working directory causes a native "parameter is
+    # incorrect" failure (E-015) -- so cd into its own folder first, same as
+    # the manual P0-5 test in docs/TECHNIQUES.md, then restore the original
+    # location afterward regardless of outcome.
+    Push-Location $mimikatzDir
+    try {
+        # Non-interactive: args run in order, then exit so it doesn't hang waiting for more input.
+        $cmdArgs = "privilege::debug", "event::clear", "exit"
+        & .\mimikatz.exe $cmdArgs
+    }
+    finally {
+        Pop-Location
+    }
 }
 
 Invoke-TechniqueRun -ScenarioId $ScenarioId -RunId $RunId -Technique "mimikatz_clear" `
