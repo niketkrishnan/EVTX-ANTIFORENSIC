@@ -24,6 +24,8 @@ Consolidated findings from the web-only literature pass (6-8 Dec 2026), reconcil
 | 6 | Velociraptor `carve_evtx` PR #5063 merge status and first-shipped release | S-024 | Already a known P0-4/TOOLS.md blocker (GitHub API rate-limited); re-try with an authenticated request or the `gh` CLI from WSL rather than the sandbox's unauthenticated rate limit. |
 | 7 | Mimikatz: confirm the actual installed build matches the D-007 hash, or that no newer official tag exists | S-057 | Part of P0-5. |
 
+> **LIT-3 progress (9 Dec 2026):** Section C items touching S-007 body and S-041 are closed (see notes S-007, S-041); NIST IR 8354 partly read (S-065); the DFRWS APAC full text, S-039 full text, the 17-seed database sweep, snowballing and Themes G, I, J remain open and need institutional access (SEARCH_LOG.md Part B status).
+
 ## C. Needs a real database session (supervisor), per DESIGN.md Section 3's own "Literature TODO" — unchanged by this pass
 Run the listed seed queries on IEEE Xplore, ACM DL, ScienceDirect/FSI:DI, SpringerLink, Google Scholar, arXiv, dblp, Semantic Scholar, DFRWS archive (none were queried directly in this or the earlier pass — see `SEARCH_LOG.md` Part B for the exact list and what was/wasn't covered incidentally by general web search). Specifically:
 - Snowball backward/forward from S-022 (Arctic Wolf), S-025 (Shin 2016), S-026 (ICDF2C 2017), and S-027 (Velociraptor methodology preprint — see below).
