@@ -55,6 +55,8 @@ Full search log, sources and novelty table: see `LITERATURE_CHECK_REPORT.md` (6 
 
 ## 3. Novelty position (what is known, what is open)
 
+> LIT-3 note (9 Dec 2026): no verdict change. Schuster 2007 (S-007) already names unallocated clusters and file slack as recovery sources, so credit it with that point; and word the checker's measured rates as test-set results, not technique error rates (S-041, S-065). Details in `docs/lit/NOVELTY_ASSESSMENT.md`.
+
 **Verified prior art:**
 
 - **Arctic Wolf (Pixley, Draeger), "Windows Event Log Cleared? Think Outside the Box", 19 Nov 2026 (read in full):** clearing a log truncates the file after the first 64 KB cluster and resets record numbers; the remainder of that first cluster still holds old records. Two real incidents: one with 104 recoverable records in slack space (corroborated across Event Viewer, EvtxECmd and Magnet AXIOM), one with 43 of 44 records in unallocated space after repeated PowerShell clears. The authors report that, to their knowledge, no forensic tool they tested flags such slack records as pre-clear, and recommend that tools add this.
