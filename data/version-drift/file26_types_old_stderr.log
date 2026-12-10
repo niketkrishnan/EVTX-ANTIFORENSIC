@@ -1,0 +1,19 @@
+Failed to dump the next record.
+
+Caused by:
+    0: Failed to parse chunk number 0
+    1: Failed to parse chunk header
+    2: Failed to deserialize template `7AF481AA-36C9-5528-AD1D-C35B4F706045`
+    3: Offset 35905: Token `CDataSection` is unimplemented
+
+Stack backtrace:
+   0: evtx_dump::EvtxDump::dump_record
+   1: evtx_dump::EvtxDump::run
+   2: evtx_dump::main
+   3: std::sys_common::backtrace::__rust_begin_short_backtrace
+   4: std::rt::lang_start::{{closure}}
+   5: std::rt::lang_start_internal
+   6: main
+   7: <unknown>
+   8: __libc_start_main
+   9: _start
