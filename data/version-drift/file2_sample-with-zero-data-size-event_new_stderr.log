@@ -1,0 +1,20 @@
+Failed to dump the next record.
+
+Caused by:
+    0: Failed to read the record at offset 0x820 of chunk 0 (file offset 0x1820)
+    1: Invalid EVTX record data size, should be equals or greater than 28, found `0`
+
+Stack backtrace:
+   0: anyhow::error::<impl core::convert::From<E> for anyhow::Error>::from
+   1: evtx_dump::EvtxDump::dump_chunk
+   2: evtx_dump::EvtxDump::run
+   3: evtx_dump::run_cli
+   4: evtx_dump::main
+   5: std::sys::backtrace::__rust_begin_short_backtrace
+   6: std::rt::lang_start::{{closure}}
+   7: std::rt::lang_start_internal
+   8: main
+   9: <unknown>
+  10: __libc_start_main
+  11: _start
+Error: could not read 1 record(s), 0 chunk(s) and 0 byte(s) of the input: they are missing from the output (see the errors above)
