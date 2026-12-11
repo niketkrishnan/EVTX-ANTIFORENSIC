@@ -21,7 +21,9 @@
     How many marker events to generate PER category (not total). Default 3.
 
 .PARAMETER OutputPath
-    Where to write the ledger JSON. Defaults to C:\EVTX-Ledger\ on the guest;
+    Where to write the ledger JSON. Defaults to Z:\EVTX-Ledger\ (the shared
+    folder, not the guest's own C:\ disk, so output survives a snapshot
+    restore -- see TASKLOG T-4 for why this matters) on the guest;
     copy it out to the repo's data/ledger/ folder afterward (see Rule 11 --
     this stays local/host-copied, not committed as raw EVTX, but the ledger
     JSON itself is small and fine to commit).
@@ -63,7 +65,7 @@ param(
 
     [int]$MarkerCount = 3,
 
-    [string]$OutputPath = "C:\EVTX-Ledger",
+    [string]$OutputPath = "Z:\EVTX-Ledger",
 
     [string]$SnapshotName = "clean-baseline-auditing-confirmed"
 )

@@ -100,7 +100,7 @@ function Invoke-TechniqueRun {
         [string]$TargetLog = "Security",
         [int]$MarkerCount = 3,
         [string]$RepoRoot = "Z:\",
-        [string]$OutputPath = "C:\EVTX-Ledger",
+        [string]$OutputPath = "Z:\EVTX-Ledger",
         [string]$SnapshotName = "clean-baseline-with-shared-folder"
     )
 
@@ -118,8 +118,8 @@ function Invoke-TechniqueRun {
         throw "Cannot find Generate-Ledger.ps1 at $generatorPath -- check -RepoRoot"
     }
     Write-Host "--- Generating ledgered events ---"
-    & $generatorPath -ScenarioId $ScenarioId -RunId $RunId -MarkerCount $MarkerCount -SnapshotName $SnapshotName
-    $ledgerPath = "C:\EVTX-Ledger\ledger_$($ScenarioId)_$($RunId).json"
+    & $generatorPath -ScenarioId $ScenarioId -RunId $RunId -MarkerCount $MarkerCount -OutputPath $OutputPath -SnapshotName $SnapshotName
+    $ledgerPath = Join-Path $OutputPath "ledger_$($ScenarioId)_$($RunId).json"
     if (-not (Test-Path $ledgerPath)) {
         throw "Generate-Ledger.ps1 did not produce the expected ledger file at $ledgerPath"
     }
