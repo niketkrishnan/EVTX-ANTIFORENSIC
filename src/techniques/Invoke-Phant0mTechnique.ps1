@@ -44,7 +44,7 @@ param(
 
     [string]$RepoRoot = "Z:\",
 
-    [string]$OutputPath = "C:\EVTX-Ledger",
+    [string]$OutputPath = "Z:\EVTX-Ledger",
 
     [string]$SnapshotName = "clean-baseline-with-shared-folder"
 )
