@@ -1,0 +1,143 @@
+{
+  "clear-eventlog-run-001/before_Security.evtx": {
+    "file": "results-for-analysis/clear-eventlog-run-001/before_Security.evtx",
+    "file_size_bytes": 2166784,
+    "valid_record_count": 1794,
+    "record_id_range": [
+      1,
+      1748
+    ],
+    "record_id_count_distinct": 1748,
+    "rejected_or_truncated_signature_matches": 2,
+    "rejected_details": [
+      {
+        "offset": 69184,
+        "declared_size": 272,
+        "reason": "trailing size copy mismatch (header=272, trailer=251689216)"
+      },
+      {
+        "offset": 199624,
+        "declared_size": 303051008,
+        "reason": "implausible declared size (303051008 bytes)"
+      }
+    ]
+  },
+  "clear-eventlog-run-001/after_Security.evtx": {
+    "file": "results-for-analysis/clear-eventlog-run-001/after_Security.evtx",
+    "file_size_bytes": 69632,
+    "valid_record_count": 61,
+    "record_id_range": [
+      1,
+      1747
+    ],
+    "record_id_count_distinct": 61,
+    "rejected_or_truncated_signature_matches": 0,
+    "rejected_details": []
+  },
+  "invoke-phant0m-run-001/before_Security.evtx": {
+    "file": "results-for-analysis/invoke-phant0m-run-001/before_Security.evtx",
+    "file_size_bytes": 2166784,
+    "valid_record_count": 1848,
+    "record_id_range": [
+      1,
+      1796
+    ],
+    "record_id_count_distinct": 1796,
+    "rejected_or_truncated_signature_matches": 2,
+    "rejected_details": [
+      {
+        "offset": 199624,
+        "declared_size": 303051008,
+        "reason": "implausible declared size (303051008 bytes)"
+      },
+      {
+        "offset": 1529232,
+        "declared_size": 4296,
+        "reason": "trailing size copy mismatch (header=4296, trailer=2841772300)"
+      }
+    ]
+  },
+  "invoke-phant0m-run-001/after_Security.evtx": {
+    "file": "results-for-analysis/invoke-phant0m-run-001/after_Security.evtx",
+    "file_size_bytes": 2166784,
+    "valid_record_count": 1849,
+    "record_id_range": [
+      1,
+      1797
+    ],
+    "record_id_count_distinct": 1797,
+    "rejected_or_truncated_signature_matches": 2,
+    "rejected_details": [
+      {
+        "offset": 199624,
+        "declared_size": 303051008,
+        "reason": "implausible declared size (303051008 bytes)"
+      },
+      {
+        "offset": 1529232,
+        "declared_size": 4296,
+        "reason": "trailing size copy mismatch (header=4296, trailer=2841772300)"
+      }
+    ]
+  },
+  "wevtutil-cl-run-001/before_Security.evtx": {
+    "file": "results-for-analysis/wevtutil-cl-run-001/before_Security.evtx",
+    "file_size_bytes": 2166784,
+    "valid_record_count": 1845,
+    "record_id_range": [
+      1,
+      1792
+    ],
+    "record_id_count_distinct": 1792,
+    "rejected_or_truncated_signature_matches": 1,
+    "rejected_details": [
+      {
+        "offset": 199624,
+        "declared_size": 303051008,
+        "reason": "implausible declared size (303051008 bytes)"
+      }
+    ]
+  },
+  "wevtutil-cl-run-001/after_Security.evtx": {
+    "file": "results-for-analysis/wevtutil-cl-run-001/after_Security.evtx",
+    "file_size_bytes": 69632,
+    "valid_record_count": 1,
+    "record_id_range": [
+      1,
+      1
+    ],
+    "record_id_count_distinct": 1,
+    "rejected_or_truncated_signature_matches": 0,
+    "rejected_details": []
+  },
+  "mimikatz-clear-run-003/before_Security_19a8eb.evtx": {
+    "file": "/mnt/user-data/uploads/before_Security_19a8eb.evtx",
+    "file_size_bytes": 2166784,
+    "valid_record_count": 1850,
+    "record_id_range": [
+      1,
+      1792
+    ],
+    "record_id_count_distinct": 1792,
+    "rejected_or_truncated_signature_matches": 1,
+    "rejected_details": [
+      {
+        "offset": 199624,
+        "declared_size": 303051008,
+        "reason": "implausible declared size (303051008 bytes)"
+      }
+    ]
+  },
+  "mimikatz-clear-run-003/after_Security_70f5c4.evtx": {
+    "file": "/mnt/user-data/uploads/after_Security_70f5c4.evtx",
+    "file_size_bytes": 69632,
+    "valid_record_count": 94,
+    "record_id_range": [
+      1,
+      94
+    ],
+    "record_id_count_distinct": 94,
+    "rejected_or_truncated_signature_matches": 0,
+    "rejected_details": []
+  }
+}

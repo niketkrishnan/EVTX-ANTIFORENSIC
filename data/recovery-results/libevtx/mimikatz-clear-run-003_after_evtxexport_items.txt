@@ -1,0 +1,16 @@
+evtxexport 20181227
+
+Event number			: 1
+Written time			: Dec 10, 2026 02:12:30.520658900 UTC
+Event level			: Information (4)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Eventlog
+Event identifier		: 0x0000044e (1102)
+Number of strings		: 4
+String: 1			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 2			: admin
+String: 3			: EVTX-LAB
+String: 4			: 0x0000000000018816
+
+
+--STDERR--

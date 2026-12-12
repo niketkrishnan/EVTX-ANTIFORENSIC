@@ -1,0 +1,49 @@
+tool,tool_version,technique,run_id,file_variant,mode,reported_distinct_ids,ground_truth_total,notes
+evtx_dump,0.16.1,clear-eventlog,run-001,before,plain (default),1748,1794,
+evtx_dump,0.16.1,clear-eventlog,run-001,before,--recover-records,1748,1794,total <Event> incl. dupes=1748; recovered=true flagged=0
+evtx_dump,0.16.1,clear-eventlog,run-001,before,--carve --recover-records -v,1748,1794,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),clear-eventlog,run-001,before,evtxinfo,1748,1794,"active=1748, recovered(slack)=46, sum=1794"
+libevtx,20181227-2.1build1 (apt),clear-eventlog,run-001,before,evtxexport -m recovered (content),0,1794,0 = detected in evtxinfo but 0 reconstructed into readable content
+velociraptor,0.77.4,clear-eventlog,run-001,before,carve_evtx,1748,1794,recovered-flagged rows=0
+evtx_dump,0.16.1,clear-eventlog,run-001,after,plain (default),1,61,
+evtx_dump,0.16.1,clear-eventlog,run-001,after,--recover-records,1,61,total <Event> incl. dupes=1; recovered=true flagged=0
+evtx_dump,0.16.1,clear-eventlog,run-001,after,--carve --recover-records -v,1,61,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),clear-eventlog,run-001,after,evtxinfo,1,61,"active=1, recovered(slack)=60, sum=61"
+libevtx,20181227-2.1build1 (apt),clear-eventlog,run-001,after,evtxexport -m recovered (content),0,61,0 = detected in evtxinfo but 0 reconstructed into readable content
+velociraptor,0.77.4,clear-eventlog,run-001,after,carve_evtx,1,61,recovered-flagged rows=0
+evtx_dump,0.16.1,invoke-phant0m,run-001,before,plain (default),1796,1848,
+evtx_dump,0.16.1,invoke-phant0m,run-001,before,--recover-records,1796,1848,total <Event> incl. dupes=1796; recovered=true flagged=0
+evtx_dump,0.16.1,invoke-phant0m,run-001,before,--carve --recover-records -v,1796,1848,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),invoke-phant0m,run-001,before,evtxinfo,1796,1848,"active=1796, recovered(slack)=52, sum=1848"
+libevtx,20181227-2.1build1 (apt),invoke-phant0m,run-001,before,evtxexport -m recovered (content),0,1848,0 = detected in evtxinfo but 0 reconstructed into readable content
+velociraptor,0.77.4,invoke-phant0m,run-001,before,carve_evtx,1796,1848,recovered-flagged rows=0
+evtx_dump,0.16.1,invoke-phant0m,run-001,after,plain (default),1797,1849,
+evtx_dump,0.16.1,invoke-phant0m,run-001,after,--recover-records,1797,1849,total <Event> incl. dupes=1797; recovered=true flagged=0
+evtx_dump,0.16.1,invoke-phant0m,run-001,after,--carve --recover-records -v,1797,1849,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),invoke-phant0m,run-001,after,evtxinfo,1797,1849,"active=1797, recovered(slack)=52, sum=1849"
+libevtx,20181227-2.1build1 (apt),invoke-phant0m,run-001,after,evtxexport -m recovered (content),0,1849,0 = detected in evtxinfo but 0 reconstructed into readable content
+velociraptor,0.77.4,invoke-phant0m,run-001,after,carve_evtx,1797,1849,recovered-flagged rows=0
+evtx_dump,0.16.1,wevtutil-cl,run-001,before,plain (default),1792,1845,
+evtx_dump,0.16.1,wevtutil-cl,run-001,before,--recover-records,1792,1845,total <Event> incl. dupes=1792; recovered=true flagged=0
+evtx_dump,0.16.1,wevtutil-cl,run-001,before,--carve --recover-records -v,1792,1845,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),wevtutil-cl,run-001,before,evtxinfo,1792,1845,"active=1792, recovered(slack)=53, sum=1845"
+libevtx,20181227-2.1build1 (apt),wevtutil-cl,run-001,before,evtxexport -m recovered (content),0,1845,0 = detected in evtxinfo but 0 reconstructed into readable content
+velociraptor,0.77.4,wevtutil-cl,run-001,before,carve_evtx,1792,1845,recovered-flagged rows=0
+evtx_dump,0.16.1,wevtutil-cl,run-001,after,plain (default),1,1,
+evtx_dump,0.16.1,wevtutil-cl,run-001,after,--recover-records,1,1,total <Event> incl. dupes=1; recovered=true flagged=0
+evtx_dump,0.16.1,wevtutil-cl,run-001,after,--carve --recover-records -v,1,1,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),wevtutil-cl,run-001,after,evtxinfo,1,1,"active=1, recovered(slack)=0, sum=1"
+libevtx,20181227-2.1build1 (apt),wevtutil-cl,run-001,after,evtxexport -m recovered (content),0,1,0 = detected in evtxinfo but 0 reconstructed into readable content
+velociraptor,0.77.4,wevtutil-cl,run-001,after,carve_evtx,1,1,recovered-flagged rows=0
+evtx_dump,0.16.1,mimikatz-clear,run-003,before,plain (default),1792,1850,
+evtx_dump,0.16.1,mimikatz-clear,run-003,before,--recover-records,1792,1850,total <Event> incl. dupes=1802; recovered=true flagged=0
+evtx_dump,0.16.1,mimikatz-clear,run-003,before,--carve --recover-records -v,1802,1850,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),mimikatz-clear,run-003,before,evtxinfo,1792,1850,"active=1792, recovered(slack)=58, sum=1850"
+libevtx,20181227-2.1build1 (apt),mimikatz-clear,run-003,before,evtxexport -m recovered (content),9,1850,
+velociraptor,0.77.4,mimikatz-clear,run-003,before,carve_evtx,1792,1850,recovered-flagged rows=0
+evtx_dump,0.16.1,mimikatz-clear,run-003,after,plain (default),1,94,
+evtx_dump,0.16.1,mimikatz-clear,run-003,after,--recover-records,1,94,total <Event> incl. dupes=1; recovered=true flagged=0
+evtx_dump,0.16.1,mimikatz-clear,run-003,after,--carve --recover-records -v,1,94,recovered=true flagged=0 (resolves lit. open Q B1)
+libevtx,20181227-2.1build1 (apt),mimikatz-clear,run-003,after,evtxinfo,1,94,"active=1, recovered(slack)=93, sum=94"
+libevtx,20181227-2.1build1 (apt),mimikatz-clear,run-003,after,evtxexport -m recovered (content),0,94,0 = detected in evtxinfo but 0 reconstructed into readable content
+velociraptor,0.77.4,mimikatz-clear,run-003,after,carve_evtx,1,94,recovered-flagged rows=0

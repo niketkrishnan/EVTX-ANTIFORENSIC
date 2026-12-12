@@ -1,0 +1,9 @@
+evtxinfo 20181227
+
+Windows Event Viewer Log (EVTX) information:
+	Version				: 3.2
+	Number of records		: 1
+	Number of recovered records	: 0
+
+
+--STDERR--
