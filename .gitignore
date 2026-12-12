@@ -27,3 +27,6 @@ evtx_dump
 # Third-party anti-forensic technique tools -- recorded by hash in docs/TOOLS.md,
 # never committed (this includes a real malware-flagged binary, mimikatz.exe)
 data/techniques/
+
+# Live technique-runner output -- curated copies go into data/results/ instead
+EVTX-Ledger/
