@@ -1,0 +1,155 @@
+﻿{
+    "scenario_id":  "invoke-phant0m",
+    "run_id":  "run-001",
+    "generated_at_utc":  "2026-12-11T09:22:39.9941283Z",
+    "environment":  {
+                        "os_name":  "Microsoft Windows Server 2022 Standard Evaluation",
+                        "os_version":  "10.0.20348",
+                        "system_locale":  "en-US",
+                        "time_zone":  "India Standard Time",
+                        "snapshot_name":  "clean-baseline-with-shared-folder"
+                    },
+    "disk_config":  {
+                        "disk_type":  "virtual (VirtualBox VDI, SATA, SSD-emulated)",
+                        "trim_state":  null,
+                        "disk_image_hash_before":  null,
+                        "disk_image_hash_after":  null
+                    },
+    "technique":  null,
+    "pre_tampering_events":  [
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0001-proc",
+                                     "category":  "process_creation",
+                                     "log_name":  "Security",
+                                     "event_id":  4688,
+                                     "header_record_id":  1710,
+                                     "time_created_utc":  "2026-12-11T09:22:40.3739230Z",
+                                     "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Target Subject: \tSec"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0001-acct-create",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4720,
+                                     "header_record_id":  1716,
+                                     "time_created_utc":  "2026-12-11T09:22:41.8538926Z",
+                                     "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  New Account: \tSecurity ID:\t\tS-1-"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0001-acct-delete",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4726,
+                                     "header_record_id":  1731,
+                                     "time_created_utc":  "2026-12-11T09:22:42.9573807Z",
+                                     "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Target Account: \tSecurity ID:\t\tS"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0001-svc",
+                                     "category":  "service_install",
+                                     "log_name":  "System",
+                                     "event_id":  7045,
+                                     "header_record_id":  1274,
+                                     "time_created_utc":  "2026-12-11T09:22:46.0283909Z",
+                                     "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0001-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0001-task-create",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4698,
+                                     "header_record_id":  1738,
+                                     "time_created_utc":  "2026-12-11T09:22:47.1704436Z",
+                                     "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0001-task-delete",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4699,
+                                     "header_record_id":  1742,
+                                     "time_created_utc":  "2026-12-11T09:22:49.4274780Z",
+                                     "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0001-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  1721,
+                                     "time_created_utc":  "2026-12-11T09:22:42.3880597Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0002-proc",
+                                     "category":  "process_creation",
+                                     "log_name":  "Security",
+                                     "event_id":  4688,
+                                     "header_record_id":  1747,
+                                     "time_created_utc":  "2026-12-11T09:22:50.7183120Z",
+                                     "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Target Subject: \tSec"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0002-acct-create",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4720,
+                                     "header_record_id":  1752,
+                                     "time_created_utc":  "2026-12-11T09:22:51.5995769Z",
+                                     "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  New Account: \tSecurity ID:\t\tS-1-"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0002-acct-delete",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4726,
+                                     "header_record_id":  1772,
+                                     "time_created_utc":  "2026-12-11T09:22:52.9405739Z",
+                                     "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Target Account: \tSecurity ID:\t\tS"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0002-svc",
+                                     "category":  "service_install",
+                                     "log_name":  "System",
+                                     "event_id":  7045,
+                                     "header_record_id":  1275,
+                                     "time_created_utc":  "2026-12-11T09:22:53.9784454Z",
+                                     "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0002-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0002-task-create",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4698,
+                                     "header_record_id":  1794,
+                                     "time_created_utc":  "2026-12-11T09:22:55.0718063Z",
+                                     "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0002-task-delete",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4699,
+                                     "header_record_id":  1796,
+                                     "time_created_utc":  "2026-12-11T09:22:56.2000744Z",
+                                     "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x19C80  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-run-001-0002-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  1721,
+                                     "time_created_utc":  "2026-12-11T09:22:42.3880597Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 }
+                             ],
+    "gaps":  [
+
+             ],
+    "m_post_tampering_event_count":  0,
+    "tool_versions":  {
+                          "generator_script_version":  "Generate-Ledger.ps1 v0.2",
+                          "note":  "recovery tool versions filled in by the technique-runner script, not here"
+                      }
+}
