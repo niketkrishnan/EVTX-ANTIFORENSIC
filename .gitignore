@@ -30,3 +30,4 @@ data/techniques/
 
 # Live technique-runner output -- curated copies go into data/results/ instead
 EVTX-Ledger/
+vm-transfer/
