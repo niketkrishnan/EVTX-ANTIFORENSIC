@@ -1,5 +1,5 @@
 ﻿{
-    "scenario_id":  "pathfix-test",
+    "scenario_id":  "wevtutil-cl",
     "run_id":  "run-001",
     "generated_at_utc":  "2026-12-11T08:11:01.7005612Z",
     "environment":  {
@@ -18,7 +18,7 @@
     "technique":  null,
     "pre_tampering_events":  [
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0001-proc",
+                                     "marker_id":  "wevtutil-cl-run-001-0001-proc",
                                      "category":  "process_creation",
                                      "log_name":  "Security",
                                      "event_id":  4688,
@@ -27,7 +27,7 @@
                                      "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Target Subject: \tSec"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0001-acct-create",
+                                     "marker_id":  "wevtutil-cl-run-001-0001-acct-create",
                                      "category":  "account_management",
                                      "log_name":  "Security",
                                      "event_id":  4720,
@@ -36,7 +36,7 @@
                                      "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  New Account: \tSecurity ID:\t\tS-1-"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0001-acct-delete",
+                                     "marker_id":  "wevtutil-cl-run-001-0001-acct-delete",
                                      "category":  "account_management",
                                      "log_name":  "Security",
                                      "event_id":  4726,
@@ -45,7 +45,7 @@
                                      "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Target Account: \tSecurity ID:\t\tS"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0001-svc",
+                                     "marker_id":  "wevtutil-cl-run-001-0001-svc",
                                      "category":  "service_install",
                                      "log_name":  "System",
                                      "event_id":  7045,
@@ -54,7 +54,7 @@
                                      "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0001-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0001-task-create",
+                                     "marker_id":  "wevtutil-cl-run-001-0001-task-create",
                                      "category":  "scheduled_task",
                                      "log_name":  "Security",
                                      "event_id":  4698,
@@ -63,7 +63,7 @@
                                      "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Task Information: \tTask Name: "
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0001-task-delete",
+                                     "marker_id":  "wevtutil-cl-run-001-0001-task-delete",
                                      "category":  "scheduled_task",
                                      "log_name":  "Security",
                                      "event_id":  4699,
@@ -72,7 +72,7 @@
                                      "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Task Information: \tTask Name: "
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0001-logon",
+                                     "marker_id":  "wevtutil-cl-run-001-0001-logon",
                                      "category":  "logon",
                                      "log_name":  "Security",
                                      "event_id":  4624,
@@ -81,7 +81,7 @@
                                      "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0002-proc",
+                                     "marker_id":  "wevtutil-cl-run-001-0002-proc",
                                      "category":  "process_creation",
                                      "log_name":  "Security",
                                      "event_id":  4688,
@@ -90,7 +90,7 @@
                                      "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Target Subject: \tSec"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0002-acct-create",
+                                     "marker_id":  "wevtutil-cl-run-001-0002-acct-create",
                                      "category":  "account_management",
                                      "log_name":  "Security",
                                      "event_id":  4720,
@@ -99,7 +99,7 @@
                                      "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  New Account: \tSecurity ID:\t\tS-1-"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0002-acct-delete",
+                                     "marker_id":  "wevtutil-cl-run-001-0002-acct-delete",
                                      "category":  "account_management",
                                      "log_name":  "Security",
                                      "event_id":  4726,
@@ -108,7 +108,7 @@
                                      "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Target Account: \tSecurity ID:\t\tS"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0002-svc",
+                                     "marker_id":  "wevtutil-cl-run-001-0002-svc",
                                      "category":  "service_install",
                                      "log_name":  "System",
                                      "event_id":  7045,
@@ -117,7 +117,7 @@
                                      "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0002-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0002-task-create",
+                                     "marker_id":  "wevtutil-cl-run-001-0002-task-create",
                                      "category":  "scheduled_task",
                                      "log_name":  "Security",
                                      "event_id":  4698,
@@ -126,7 +126,7 @@
                                      "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Task Information: \tTask Name: "
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0002-task-delete",
+                                     "marker_id":  "wevtutil-cl-run-001-0002-task-delete",
                                      "category":  "scheduled_task",
                                      "log_name":  "Security",
                                      "event_id":  4699,
@@ -135,7 +135,7 @@
                                      "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x1A97F  Task Information: \tTask Name: "
                                  },
                                  {
-                                     "marker_id":  "pathfix-test-run-001-0002-logon",
+                                     "marker_id":  "wevtutil-cl-run-001-0002-logon",
                                      "category":  "logon",
                                      "log_name":  "Security",
                                      "event_id":  4624,
