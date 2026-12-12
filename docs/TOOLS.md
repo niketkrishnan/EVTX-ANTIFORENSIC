@@ -27,3 +27,7 @@ limit is hit. None of these block the *Python*-based adapter work (P0-7 onward),
 which uses the `evtx` PyPI wheel (same upstream Rust logic, prebuilt) successfully --
 and the source-build block on `evtx_dump` itself turned out to be moot once a
 precompiled release binary was used instead (E-002).
+
+## Version watch (added 12 Dec 2026, advisor sweep)
+- EvtxECmd: the pinned **2026.11.0** has a `--rr` option (S-078) that no run has used yet (E-025 used `--json` only). Record the exact version in every run and test with and without `--rr`.
+- Rust `evtx`: upstream PR #318 / pyevtx-rs PR #56 (S-080) describe `--recover-records`; pins in this file (CLI 0.16.1, wheel 0.17.0) should be re-checked against current releases at each monthly tool check.

@@ -32,3 +32,9 @@ No single source covers 3+ of the 5 contributions, and C5's partial coverage is 
 
 ## What this does NOT replace
 DESIGN.md Section 3's own "Literature TODO" (real database search, Weeks 1-2, with supervisor) is still outstanding in full — see `SEARCH_LOG.md` Part B. This assessment is built only from general web search, exactly as Section 3 already flags.
+
+## UPDATE 12 Dec 2026 (advisor web sweep, rows 81-96)
+- No peer-reviewed measurement of post-clear record survival across tools turned up in the sweep. The novelty position is unchanged, but this is web search only, not database coverage.
+- New adjacent source S-077 (Schneider et al. SoK, read in full) names anti-forensics for tool testing as a gap. It supports the framing and is not prior art.
+- **Tool landscape caveat:** EvtxECmd 2026.11.0 `--rr` (S-078) is a .NET tool option for slack and cleared-chunk recovery that earlier test runs did not use. Any claim of the form "no tool recovers/flags X" must be tied to exact tool versions and re-tested against `--rr`.
+- **Method caveat:** results measured on `wevtutil epl` exports (E-026) are not yet shown to represent the live log; see CLAIMS_TO_VERIFY F2.
