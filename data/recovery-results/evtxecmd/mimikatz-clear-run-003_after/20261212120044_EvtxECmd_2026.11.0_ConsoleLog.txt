@@ -1,0 +1,23 @@
+[17:30:44.120 INF] EvtxECmd version 2026.11.0
+
+Author: Eric Zimmerman (saericzimmerman@gmail.com)
+https://github.com/EricZimmerman/evtx
+[17:30:44.155 INF] Command line: -f C:\EvtxECmd-T4\staging\tech4-run-003_after_Security.evtx --json C:\EvtxECmd-T4\mimikatz-clear-run-003_after
+[17:30:44.166 INF] Console log: C:\EvtxECmd-T4\mimikatz-clear-run-003_after\20261212120044_EvtxECmd_2026.11.0_ConsoleLog.txt
+[17:30:44.180 INF] json output will be saved to C:\EvtxECmd-T4\mimikatz-clear-run-003_after\20261212120044_EvtxECmd_Output.json
+[17:30:44.736 INF] Maps loaded: 474
+[17:30:44.752 INF] Processing C:\EvtxECmd-T4\staging\tech4-run-003_after_Security.evtx...
+[17:30:44.763 INF] Chunk count: 1, Iterating records...
+[17:30:44.853 INF] Event log details
+[17:30:44.862 INF] Flags: None
+Chunk count: 1
+Stored/Calculated CRC: 3EFBF941/3EFBF941
+Earliest timestamp: 2026-12-10 02:12:30.5206589
+Latest timestamp:   2026-12-10 02:12:30.5206589
+Total event log records found: 1
+
+[17:30:44.871 INF] Records included: 1 Errors: 0 Events dropped: 0
+[17:30:44.888 INF] Metrics (including dropped events)
+[17:30:44.896 INF] Event ID	Count
+[17:30:44.904 INF] 1102		1
+[17:30:44.913 INF] Processed 1 file in 0.8242 seconds

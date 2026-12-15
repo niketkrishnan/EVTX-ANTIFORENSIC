@@ -47,3 +47,11 @@ evtx_dump,0.16.1,mimikatz-clear,run-003,after,--carve --recover-records -v,1,94,
 libevtx,20181227-2.1build1 (apt),mimikatz-clear,run-003,after,evtxinfo,1,94,"active=1, recovered(slack)=93, sum=94"
 libevtx,20181227-2.1build1 (apt),mimikatz-clear,run-003,after,evtxexport -m recovered (content),0,94,0 = detected in evtxinfo but 0 reconstructed into readable content
 velociraptor,0.77.4,mimikatz-clear,run-003,after,carve_evtx,1,94,recovered-flagged rows=0
+EvtxECmd,2026.11.0,clear-eventlog,run-001,after,default,1,,HiddenRecord=true count=0; log Flags=None
+EvtxECmd,2026.11.0,clear-eventlog,run-001,before,default,1748,,HiddenRecord=true count=0; log Flags=None
+EvtxECmd,2026.11.0,invoke-phant0m,run-001,after,default,1797,,HiddenRecord=true count=0; log Flags=None
+EvtxECmd,2026.11.0,invoke-phant0m,run-001,before,default,1796,,HiddenRecord=true count=0; log Flags=None
+EvtxECmd,2026.11.0,mimikatz-clear,run-003,after,default,1,,HiddenRecord=true count=0; log Flags=None
+EvtxECmd,2026.11.0,mimikatz-clear,run-003,before,default,1792,,HiddenRecord=true count=0; log Flags=None
+EvtxECmd,2026.11.0,wevtutil-cl,run-001,after,default,1,,HiddenRecord=true count=0; log Flags=None
+EvtxECmd,2026.11.0,wevtutil-cl,run-001,before,default,1792,,HiddenRecord=true count=0; log Flags=None

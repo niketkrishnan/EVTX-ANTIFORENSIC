@@ -1,0 +1,23 @@
+[17:28:06.229 INF] EvtxECmd version 2026.11.0
+
+Author: Eric Zimmerman (saericzimmerman@gmail.com)
+https://github.com/EricZimmerman/evtx
+[17:28:06.261 INF] Command line: -f Z:\data\results\clear-eventlog-run-001\after_Security.evtx --json C:\EvtxECmd-T4\clear-eventlog-run-001_after
+[17:28:06.270 INF] Console log: C:\EvtxECmd-T4\clear-eventlog-run-001_after\20261212115806_EvtxECmd_2026.11.0_ConsoleLog.txt
+[17:28:06.280 INF] json output will be saved to C:\EvtxECmd-T4\clear-eventlog-run-001_after\20261212115806_EvtxECmd_Output.json
+[17:28:06.739 INF] Maps loaded: 474
+[17:28:06.765 INF] Processing Z:\data\results\clear-eventlog-run-001\after_Security.evtx...
+[17:28:06.801 INF] Chunk count: 1, Iterating records...
+[17:28:06.906 INF] Event log details
+[17:28:06.914 INF] Flags: None
+Chunk count: 1
+Stored/Calculated CRC: 3EFBF941/3EFBF941
+Earliest timestamp: 2026-12-11 09:20:24.6082337
+Latest timestamp:   2026-12-11 09:20:24.6082337
+Total event log records found: 1
+
+[17:28:06.920 INF] Records included: 1 Errors: 0 Events dropped: 0
+[17:28:06.929 INF] Metrics (including dropped events)
+[17:28:06.931 INF] Event ID	Count
+[17:28:06.937 INF] 1102		1
+[17:28:06.947 INF] Processed 1 file in 0.9324 seconds
