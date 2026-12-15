@@ -1,0 +1,197 @@
+evtxexport 20181227
+
+Event number			: 1742
+Written time			: Dec 10, 2026 02:11:16.382387300 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x00001278 (4728)
+Number of strings		: 10
+String: 1			: -
+String: 2			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 3			: None
+String: 4			: EVTX-LAB
+String: 5			: S-1-5-21-171098658-556517777-2040887046-513
+String: 6			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 7			: admin
+String: 8			: EVTX-LAB
+String: 9			: 0x0000000000018816
+String: 10			: -
+
+Event number			: 1743
+Written time			: Dec 10, 2026 02:11:16.382639500 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x00001270 (4720)
+Number of strings		: 26
+String: 1			: LedgerTest0002
+String: 2			: EVTX-LAB
+String: 3			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 4			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 5			: admin
+String: 6			: EVTX-LAB
+String: 7			: 0x0000000000018816
+String: 8			: -
+String: 9			: LedgerTest0002
+String: 10			: %%1793
+String: 11			: -
+String: 12			: %%1793
+String: 13			: %%1793
+String: 14			: %%1793
+String: 15			: %%1793
+String: 16			: %%1793
+String: 17			: %%1794
+String: 18			: %%1794
+String: 19			: 513
+String: 20			: -
+String: 21			: 0x0
+String: 22			: 0x15
+String: 23			: 
+		%%2080
+		%%2082
+		%%2084
+String: 24			: %%1793
+String: 25			: -
+String: 26			: %%1797
+
+Event number			: 1744
+Written time			: Dec 10, 2026 02:11:16.399963100 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x00001272 (4722)
+Number of strings		: 7
+String: 1			: LedgerTest0002
+String: 2			: EVTX-LAB
+String: 3			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 4			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 5			: admin
+String: 6			: EVTX-LAB
+String: 7			: 0x0000000000018816
+
+Event number			: 1745
+Written time			: Dec 10, 2026 02:11:16.400071600 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x00001282 (4738)
+Number of strings		: 27
+String: 1			: -
+String: 2			: LedgerTest0002
+String: 3			: EVTX-LAB
+String: 4			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 5			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 6			: admin
+String: 7			: EVTX-LAB
+String: 8			: 0x0000000000018816
+String: 9			: -
+String: 10			: LedgerTest0002
+String: 11			: %%1793
+String: 12			: -
+String: 13			: %%1793
+String: 14			: %%1793
+String: 15			: %%1793
+String: 16			: %%1793
+String: 17			: %%1793
+String: 18			: 12/10/2026 7:41:16 AM
+String: 19			: %%1794
+String: 20			: 513
+String: 21			: -
+String: 22			: 0x15
+String: 23			: 0x10
+String: 24			: 
+		%%2048
+		%%2050
+String: 25			: -
+String: 26			: -
+String: 27			: %%1797
+
+Event number			: 1746
+Written time			: Dec 10, 2026 02:11:16.400088500 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x00001274 (4724)
+Number of strings		: 7
+String: 1			: LedgerTest0002
+String: 2			: EVTX-LAB
+String: 3			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 4			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 5			: admin
+String: 6			: EVTX-LAB
+String: 7			: 0x0000000000018816
+
+Event number			: 1747
+Written time			: Dec 10, 2026 02:11:16.410973400 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x0000127c (4732)
+Number of strings		: 10
+String: 1			: -
+String: 2			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 3			: Users
+String: 4			: Builtin
+String: 5			: S-1-5-32-545
+String: 6			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 7			: admin
+String: 8			: EVTX-LAB
+String: 9			: 0x0000000000018816
+String: 10			: -
+
+Event number			: 1755
+Written time			: Dec 10, 2026 02:11:17.777897000 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x000012be (4798)
+Number of strings		: 9
+String: 1			: LedgerTest0002
+String: 2			: EVTX-LAB
+String: 3			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 4			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 5			: admin
+String: 6			: EVTX-LAB
+String: 7			: 0x0000000000018816
+String: 8			: 0x00000000000015d4
+String: 9			: C:\Windows\System32\net1.exe
+
+Event number			: 1756
+Written time			: Dec 10, 2026 02:11:17.778254400 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x0000127d (4733)
+Number of strings		: 10
+String: 1			: -
+String: 2			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 3			: Users
+String: 4			: Builtin
+String: 5			: S-1-5-32-545
+String: 6			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 7			: admin
+String: 8			: EVTX-LAB
+String: 9			: 0x0000000000018816
+String: 10			: -
+
+Event number			: 1757
+Written time			: Dec 10, 2026 02:11:17.778873800 UTC
+Event level			: Information (0)
+Computer name			: EVTX-lab
+Source name			: Microsoft-Windows-Security-Auditing
+Event identifier		: 0x00001279 (4729)
+Number of strings		: 10
+String: 1			: -
+String: 2			: S-1-5-21-171098658-556517777-2040887046-1003
+String: 3			: None
+String: 4			: EVTX-LAB
+String: 5			: S-1-5-21-171098658-556517777-2040887046-513
+String: 6			: S-1-5-21-171098658-556517777-2040887046-1000
+String: 7			: admin
+String: 8			: EVTX-LAB
+String: 9			: 0x0000000000018816
+String: 10			: -
+
+
+--STDERR--

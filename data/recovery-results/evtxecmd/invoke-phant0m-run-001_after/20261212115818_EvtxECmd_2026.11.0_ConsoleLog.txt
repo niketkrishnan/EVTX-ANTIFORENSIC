@@ -1,0 +1,94 @@
+[17:28:18.287 INF] EvtxECmd version 2026.11.0
+
+Author: Eric Zimmerman (saericzimmerman@gmail.com)
+https://github.com/EricZimmerman/evtx
+[17:28:18.316 INF] Command line: -f Z:\data\results\invoke-phant0m-run-001\after_Security.evtx --json C:\EvtxECmd-T4\invoke-phant0m-run-001_after
+[17:28:18.325 INF] Console log: C:\EvtxECmd-T4\invoke-phant0m-run-001_after\20261212115818_EvtxECmd_2026.11.0_ConsoleLog.txt
+[17:28:18.335 INF] json output will be saved to C:\EvtxECmd-T4\invoke-phant0m-run-001_after\20261212115818_EvtxECmd_Output.json
+[17:28:19.405 INF] Maps loaded: 474
+[17:28:19.546 INF] Processing Z:\data\results\invoke-phant0m-run-001\after_Security.evtx...
+[17:28:19.662 INF] Chunk count: 24, Iterating records...
+[17:28:19.974 WRN] Record # 135 (Event Record Id: 135): In map for event 1100, Property /Event/UserData[@Name="ServiceShutdown"] not found! Replacing with empty string
+[17:28:19.989 WRN] Record # 80 (Event Record Id: 80): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessName"] not found! Replacing with empty string
+[17:28:20.244 WRN] Record # 80 (Event Record Id: 80): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessId"] not found! Replacing with empty string
+[17:28:20.298 WRN] Record # 81 (Event Record Id: 81): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessName"] not found! Replacing with empty string
+[17:28:20.436 WRN] Record # 81 (Event Record Id: 81): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessId"] not found! Replacing with empty string
+[17:28:20.559 WRN] Record # 82 (Event Record Id: 82): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessName"] not found! Replacing with empty string
+[17:28:20.671 WRN] Record # 82 (Event Record Id: 82): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessId"] not found! Replacing with empty string
+[17:28:20.713 WRN] Record # 83 (Event Record Id: 83): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessName"] not found! Replacing with empty string
+[17:28:20.728 WRN] Record # 83 (Event Record Id: 83): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessId"] not found! Replacing with empty string
+[17:28:20.760 WRN] Record # 84 (Event Record Id: 84): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessName"] not found! Replacing with empty string
+[17:28:20.778 WRN] Record # 84 (Event Record Id: 84): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessId"] not found! Replacing with empty string
+[17:28:20.818 WRN] Record # 89 (Event Record Id: 89): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessName"] not found! Replacing with empty string
+[17:28:20.833 WRN] Record # 89 (Event Record Id: 89): In map for event 4718, Property /Event/EventData/Data[@Name="ProcessId"] not found! Replacing with empty string
+[17:28:20.968 WRN] Record #: 173 (timestamp: 2026-12-07 05:15:01.0476891): Warning! Time just went backwards! Last seen time before change: 2026-12-07 18:44:54.6233814
+[17:28:21.045 WRN] Record # 473 (Event Record Id: 473): In map for event 1100, Property /Event/UserData[@Name="ServiceShutdown"] not found! Replacing with empty string
+[17:28:21.176 WRN] Record #: 587 (timestamp: 2026-12-07 05:26:54.4976842): Warning! Time just went backwards! Last seen time before change: 2026-12-07 05:26:59.6330709
+[17:28:21.243 WRN] Record # 712 (Event Record Id: 712): In map for event 1100, Property /Event/UserData[@Name="ServiceShutdown"] not found! Replacing with empty string
+[17:28:21.253 WRN] Record # 880 (Event Record Id: 880): In map for event 1100, Property /Event/UserData[@Name="ServiceShutdown"] not found! Replacing with empty string
+[17:28:21.306 WRN] Record #: 713 (timestamp: 2026-12-07 05:36:26.0885757): Warning! Time just went backwards! Last seen time before change: 2026-12-07 05:41:17.5011151
+[17:28:21.468 WRN] Record #: 1213 (timestamp: 2026-12-07 12:34:24.4560918): Warning! Time just went backwards! Last seen time before change: 2026-12-07 12:34:35.5509811
+[17:28:21.578 WRN] Record #: 1439 (timestamp: 2026-12-11 09:21:35.9591563): Warning! Time just went backwards! Last seen time before change: 2026-12-11 09:21:41.7344472
+[17:28:21.791 INF] Event log details
+[17:28:21.812 INF] Flags: None
+Chunk count: 24
+Stored/Calculated CRC: 573F648D/573F648D
+Earliest timestamp: 2026-12-07 05:15:01.0476891
+Latest timestamp:   2026-12-11 09:22:57.9801947
+Total event log records found: 1,797
+
+[17:28:21.850 INF] Records included: 1,797 Errors: 0 Events dropped: 0
+[17:28:21.869 INF] Metrics (including dropped events)
+[17:28:21.882 INF] Event ID	Count
+[17:28:21.918 INF] 1100		4
+[17:28:21.927 INF] 1101		3
+[17:28:21.936 INF] 4608		8
+[17:28:21.989 INF] 4610		3
+[17:28:21.996 INF] 4611		34
+[17:28:22.001 INF] 4614		9
+[17:28:22.006 INF] 4616		5
+[17:28:22.016 INF] 4622		30
+[17:28:22.020 INF] 4624		302
+[17:28:22.022 INF] 4634		1
+[17:28:22.026 INF] 4647		3
+[17:28:22.032 INF] 4648		31
+[17:28:22.038 INF] 4672		270
+[17:28:22.040 INF] 4688		539
+[17:28:22.045 INF] 4696		8
+[17:28:22.047 INF] 4697		45
+[17:28:22.054 INF] 4698		9
+[17:28:22.065 INF] 4699		6
+[17:28:22.071 INF] 4701		1
+[17:28:22.075 INF] 4702		12
+[17:28:22.078 INF] 4717		6
+[17:28:22.084 INF] 4718		6
+[17:28:22.090 INF] 4719		6
+[17:28:22.096 INF] 4720		5
+[17:28:22.102 INF] 4722		4
+[17:28:22.109 INF] 4724		5
+[17:28:22.114 INF] 4726		3
+[17:28:22.119 INF] 4727		1
+[17:28:22.129 INF] 4728		5
+[17:28:22.134 INF] 4729		3
+[17:28:22.139 INF] 4731		16
+[17:28:22.146 INF] 4732		8
+[17:28:22.154 INF] 4733		3
+[17:28:22.156 INF] 4735		67
+[17:28:22.158 INF] 4737		2
+[17:28:22.160 INF] 4738		17
+[17:28:22.168 INF] 4739		5
+[17:28:22.174 INF] 4776		7
+[17:28:22.179 INF] 4781		26
+[17:28:22.189 INF] 4798		21
+[17:28:22.198 INF] 4799		45
+[17:28:22.208 INF] 4826		8
+[17:28:22.219 INF] 4902		8
+[17:28:22.229 INF] 4907		2
+[17:28:22.235 INF] 5024		8
+[17:28:22.263 INF] 5033		8
+[17:28:22.272 INF] 5058		23
+[17:28:22.338 INF] 5059		19
+[17:28:22.350 INF] 5061		29
+[17:28:22.356 INF] 5379		106
+[17:28:22.365 INF] 5382		2
+[17:28:22.375 INF] Processed 1 file in 5.7102 seconds

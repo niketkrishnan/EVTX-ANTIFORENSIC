@@ -1,0 +1,23 @@
+[17:37:42.702 INF] EvtxECmd version 2026.11.0
+
+Author: Eric Zimmerman (saericzimmerman@gmail.com)
+https://github.com/EricZimmerman/evtx
+[17:37:42.737 INF] Command line: -f Z:\data\results\wevtutil-cl-run-001\after_Security.evtx --json C:\EvtxECmd-T4\wevtutil-cl-run-001_after
+[17:37:42.742 INF] Console log: C:\EvtxECmd-T4\wevtutil-cl-run-001_after\20261212120742_EvtxECmd_2026.11.0_ConsoleLog.txt
+[17:37:42.760 INF] json output will be saved to C:\EvtxECmd-T4\wevtutil-cl-run-001_after\20261212120742_EvtxECmd_Output.json
+[17:37:43.423 INF] Maps loaded: 474
+[17:37:43.459 INF] Processing Z:\data\results\wevtutil-cl-run-001\after_Security.evtx...
+[17:37:43.500 INF] Chunk count: 1, Iterating records...
+[17:37:43.638 INF] Event log details
+[17:37:43.643 INF] Flags: None
+Chunk count: 1
+Stored/Calculated CRC: 3EFBF941/3EFBF941
+Earliest timestamp: 2026-12-11 08:11:50.5115364
+Latest timestamp:   2026-12-11 08:11:50.5115364
+Total event log records found: 1
+
+[17:37:43.651 INF] Records included: 1 Errors: 0 Events dropped: 0
+[17:37:43.661 INF] Metrics (including dropped events)
+[17:37:43.662 INF] Event ID	Count
+[17:37:43.681 INF] 1102		1
+[17:37:43.712 INF] Processed 1 file in 1.0667 seconds

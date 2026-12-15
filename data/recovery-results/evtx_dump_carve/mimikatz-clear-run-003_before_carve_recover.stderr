@@ -1,0 +1,49 @@
+Carved 24 chunks from /home/claude/results-for-analysis/mimikatz-clear-run-003/before_Security.evtx
+03:31:00 [INFO] chunk 0: offset 4096 (0x1000)
+03:31:00 [INFO] chunk 1: offset 69632 (0x11000)
+03:31:00 [INFO] chunk 2: offset 135168 (0x21000)
+03:31:00 [INFO] chunk 3: offset 200704 (0x31000)
+03:31:00 [INFO] chunk 4: offset 266240 (0x41000)
+03:31:00 [INFO] chunk 5: offset 331776 (0x51000)
+03:31:00 [INFO] chunk 6: offset 397312 (0x61000)
+03:31:00 [INFO] chunk 7: offset 462848 (0x71000)
+03:31:00 [INFO] chunk 8: offset 528384 (0x81000)
+03:31:00 [INFO] chunk 9: offset 593920 (0x91000)
+03:31:00 [INFO] chunk 10: offset 659456 (0xa1000)
+03:31:00 [INFO] chunk 11: offset 724992 (0xb1000)
+03:31:00 [INFO] chunk 12: offset 790528 (0xc1000)
+03:31:00 [INFO] chunk 13: offset 856064 (0xd1000)
+03:31:00 [INFO] chunk 14: offset 921600 (0xe1000)
+03:31:00 [INFO] chunk 15: offset 987136 (0xf1000)
+03:31:00 [INFO] chunk 16: offset 1052672 (0x101000)
+03:31:00 [INFO] chunk 17: offset 1118208 (0x111000)
+03:31:00 [INFO] chunk 18: offset 1183744 (0x121000)
+03:31:00 [INFO] chunk 19: offset 1249280 (0x131000)
+03:31:00 [INFO] chunk 20: offset 1314816 (0x141000)
+03:31:00 [INFO] chunk 21: offset 1380352 (0x151000)
+03:31:00 [INFO] chunk 22: offset 1445888 (0x161000)
+03:31:00 [INFO] chunk 23: offset 1511424 (0x171000)
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
+03:31:00 [INFO] Initializing string cache
