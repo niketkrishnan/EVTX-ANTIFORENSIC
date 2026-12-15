@@ -38,3 +38,10 @@ DESIGN.md Section 3's own "Literature TODO" (real database search, Weeks 1-2, wi
 - New adjacent source S-077 (Schneider et al. SoK, read in full) names anti-forensics for tool testing as a gap. It supports the framing and is not prior art.
 - **Tool landscape caveat:** EvtxECmd 2026.11.0 `--rr` (S-078) is a .NET tool option for slack and cleared-chunk recovery that earlier test runs did not use. Any claim of the form "no tool recovers/flags X" must be tied to exact tool versions and re-tested against `--rr`.
 - **Method caveat:** results measured on `wevtutil epl` exports (E-026) are not yet shown to represent the live log; see CLAIMS_TO_VERIFY F2.
+
+## UPDATE 12 Dec 2026, second advisor pass (rows 97-103)
+- **Precedent for the framing.** Wundram et al. 2013 (S-082, not read) and the Schneider SoK (S-077, read) both argue that anti-forensics belongs in tool testing. This is not new. Our distinct part is measuring what survives artifact wiping on Windows event logs, per technique and per tool version, against a ledger.
+- **Precedent for multi-tool design.** Courrejou & Garfinkel 2011 (S-081, read) found no single best carver and recommended combining several, which supports comparing tools and reporting disagreement. It is about file carving, not EVTX.
+- **Precedent for evidence-availability measurement.** Nabuurs et al. 2025 (S-087, abstract) measures artifact availability after encryption using carving and parsing, and finds event logs harder to reach under hypervisor encryption. Different technique; no overlap with log clearing.
+- **Version-limit support.** Craiger et al. 2011 (S-076, read) states that validation results hold only for the tested versions. Use it for the version-pinning rule.
+- Net effect on RQ1-RQ6: still not found in the searches logged. Wording stays "not found in the searches logged".
