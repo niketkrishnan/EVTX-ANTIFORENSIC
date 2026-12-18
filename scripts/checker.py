@@ -47,6 +47,26 @@ from pathlib import Path
 
 FILETIME_EPOCH = datetime(1601, 1, 1)
 
+# Plausibility window for the absent-but-byte-present check: a raw byte-level
+# signature match whose decoded FILETIME falls way outside any date this
+# project could plausibly have produced is virtually certain to be a
+# coincidental 0x2a2a0000 match inside slack/BinXML payload noise, not a real
+# record evtx_dump/velociraptor missed. Caught by hand earlier in this
+# project's M-series analysis (a "survivor" decoding to year 1605) -- this
+# generalizes that same manual check into the checker itself so it isn't
+# re-discovered by hand on every new dataset. Window is deliberately generous
+# (the project's own operation spans Dec 2026; this allows for VM clock drift
+# or an older snapshot's baseline activity) rather than tight.
+PLAUSIBLE_YEAR_MIN = 2015
+PLAUSIBLE_YEAR_MAX = 2030
+
+
+def filetime_ticks_to_year(ticks):
+    try:
+        return (FILETIME_EPOCH + timedelta(microseconds=ticks / 10)).year
+    except (OverflowError, OSError, ValueError):
+        return None
+
 
 def iso_to_filetime_ticks(s):
     """Exact 100ns-tick FILETIME value from an ISO8601 string, matching the
@@ -167,12 +187,24 @@ def main():
     with open(args.reference_counts) as f:
         ref = json.load(f)
 
-    TECHNIQUES = {
-        "clear-eventlog-run-001": "run-001",
-        "invoke-phant0m-run-001": "run-001",
-        "wevtutil-cl-run-001": "run-001",
-        "mimikatz-clear-run-003": "run-003",
-    }
+    # Auto-discovered from --results-root instead of hardcoded, so this same
+    # checker works against any M-value's results folder (data/results/ for
+    # the original T-4 M0 data, data/results-M1/, data/results-M2/, etc. for
+    # the M-series), not just the original 4 T-4 folders. Each tech_full
+    # subfolder is expected to contain exactly one ledger_<tech_short>_<run_id>.json
+    # (same naming convention the rest of this script already assumes).
+    TECHNIQUES = {}
+    for sub in sorted(args.results_root.iterdir()):
+        if not sub.is_dir():
+            continue
+        ledgers = list(sub.glob("ledger_*.json"))
+        if not ledgers:
+            continue
+        tech_full = sub.name
+        # pull run_id out of the ledger filename itself rather than assuming
+        # it matches tech_full's own "-run-NNN" suffix, since that's already
+        # derived from tech_full a few lines below in the main loop anyway
+        TECHNIQUES[tech_full] = None  # value unused; kept as a dict for a minimal diff
 
     rows = []
     summary = []
@@ -240,23 +272,33 @@ def main():
 
             # byte-level records whose timestamp no semantic tool's output
             # contains at all -- the strongest "every tool missed this" signal
+            n_implausible_filtered = 0
             for brec in byte_records:
                 ts = brec["time_created_filetime"]  # already exact 100ns ticks
-                if ts not in semantic_timestamps:
-                    n_absent_byte += 1
-                    rows.append(dict(
-                        technique=tech_short, run_id=run_id, file_variant=variant,
-                        record_id=f"byte-offset-{brec['offset']}", verdict="absent-but-byte-present",
-                        supporting_tools="", supporting_tool_count=0,
-                        pre_clear_residual="",  # raw header record_number not meaningfully comparable to boundary
-                    ))
+                if ts in semantic_timestamps:
+                    continue
+                year = filetime_ticks_to_year(ts)
+                if year is None or not (PLAUSIBLE_YEAR_MIN <= year <= PLAUSIBLE_YEAR_MAX):
+                    # Coincidental signature match in slack/BinXML noise, not a
+                    # genuine record any tool could have been expected to find.
+                    n_implausible_filtered += 1
+                    continue
+                n_absent_byte += 1
+                rows.append(dict(
+                    technique=tech_short, run_id=run_id, file_variant=variant,
+                    record_id=f"byte-offset-{brec['offset']}", verdict="absent-but-byte-present",
+                    supporting_tools="", supporting_tool_count=0,
+                    pre_clear_residual="",  # raw header record_number not meaningfully comparable to boundary
+                ))
 
             summary.append(dict(
                 technique=tech_short, run_id=run_id, file_variant=variant,
                 evtx_dump=counts["evtx_dump"], libevtx=counts["libevtx"],
                 velociraptor=counts["velociraptor"], evtxecmd=counts["EvtxECmd"],
                 confirmed=n_confirmed, single_source_unconfirmed=n_single,
-                absent_but_byte_present=n_absent_byte, pre_clear_residual_total=n_preclear,
+                absent_but_byte_present=n_absent_byte,
+                implausible_filtered=n_implausible_filtered,
+                pre_clear_residual_total=n_preclear,
                 ledger_clear_boundary=clear_boundary,
             ))
 
@@ -280,6 +322,7 @@ def main():
         print(f"{s['technique']:<16}{s['file_variant']:<8} "
               f"confirmed={s['confirmed']:<6} single-source={s['single_source_unconfirmed']:<6} "
               f"absent-but-byte-present={s['absent_but_byte_present']:<6} "
+              f"implausible-filtered={s['implausible_filtered']:<6} "
               f"pre-clear-residual={s['pre_clear_residual_total']}")
 
 
