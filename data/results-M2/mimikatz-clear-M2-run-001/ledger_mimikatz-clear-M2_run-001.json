@@ -1,0 +1,218 @@
+﻿{
+    "scenario_id":  "mimikatz-clear-M2",
+    "run_id":  "run-001",
+    "generated_at_utc":  "2026-12-18T04:21:12.9178366Z",
+    "environment":  {
+                        "os_name":  "Microsoft Windows Server 2022 Standard Evaluation",
+                        "os_version":  "10.0.20348",
+                        "system_locale":  "en-US",
+                        "time_zone":  "India Standard Time",
+                        "snapshot_name":  "clean-baseline-tools-installed"
+                    },
+    "disk_config":  {
+                        "disk_type":  "virtual (VirtualBox VDI, SATA, SSD-emulated)",
+                        "trim_state":  null,
+                        "disk_image_hash_before":  null,
+                        "disk_image_hash_after":  null
+                    },
+    "technique":  null,
+    "pre_tampering_events":  [
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0001-proc",
+                                     "category":  "process_creation",
+                                     "log_name":  "Security",
+                                     "event_id":  4688,
+                                     "header_record_id":  2499,
+                                     "time_created_utc":  "2026-12-18T04:21:13.1861442Z",
+                                     "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Subject: \tSec"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0001-acct-create",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4720,
+                                     "header_record_id":  2509,
+                                     "time_created_utc":  "2026-12-18T04:21:14.0735649Z",
+                                     "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  New Account: \tSecurity ID:\t\tS-1-"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0001-acct-delete",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4726,
+                                     "header_record_id":  2522,
+                                     "time_created_utc":  "2026-12-18T04:21:15.7968065Z",
+                                     "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Account: \tSecurity ID:\t\tS"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0001-svc",
+                                     "category":  "service_install",
+                                     "log_name":  "System",
+                                     "event_id":  7045,
+                                     "header_record_id":  1483,
+                                     "time_created_utc":  "2026-12-18T04:21:16.9124428Z",
+                                     "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0001-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0001-task-create",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4698,
+                                     "header_record_id":  2546,
+                                     "time_created_utc":  "2026-12-18T04:21:18.0210487Z",
+                                     "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0001-task-delete",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4699,
+                                     "header_record_id":  2553,
+                                     "time_created_utc":  "2026-12-18T04:21:18.9204495Z",
+                                     "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0001-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2383,
+                                     "time_created_utc":  "2026-12-18T04:20:00.4590694Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0002-proc",
+                                     "category":  "process_creation",
+                                     "log_name":  "Security",
+                                     "event_id":  4688,
+                                     "header_record_id":  2561,
+                                     "time_created_utc":  "2026-12-18T04:21:20.1393064Z",
+                                     "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Subject: \tSec"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0002-acct-create",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4720,
+                                     "header_record_id":  2573,
+                                     "time_created_utc":  "2026-12-18T04:21:21.7003517Z",
+                                     "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  New Account: \tSecurity ID:\t\tS-1-"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0002-acct-delete",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4726,
+                                     "header_record_id":  2600,
+                                     "time_created_utc":  "2026-12-18T04:21:22.8497077Z",
+                                     "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Account: \tSecurity ID:\t\tS"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0002-svc",
+                                     "category":  "service_install",
+                                     "log_name":  "System",
+                                     "event_id":  7045,
+                                     "header_record_id":  1484,
+                                     "time_created_utc":  "2026-12-18T04:21:23.8527175Z",
+                                     "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0002-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0002-task-create",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4698,
+                                     "header_record_id":  2615,
+                                     "time_created_utc":  "2026-12-18T04:21:25.5311406Z",
+                                     "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0002-task-delete",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4699,
+                                     "header_record_id":  2619,
+                                     "time_created_utc":  "2026-12-18T04:21:26.4238805Z",
+                                     "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0002-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2383,
+                                     "time_created_utc":  "2026-12-18T04:20:00.4590694Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0003-proc",
+                                     "category":  "process_creation",
+                                     "log_name":  "Security",
+                                     "event_id":  4688,
+                                     "header_record_id":  2620,
+                                     "time_created_utc":  "2026-12-18T04:21:27.5842495Z",
+                                     "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Subject: \tSec"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0003-acct-create",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4720,
+                                     "header_record_id":  2634,
+                                     "time_created_utc":  "2026-12-18T04:21:28.8258655Z",
+                                     "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  New Account: \tSecurity ID:\t\tS-1-"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0003-acct-delete",
+                                     "category":  "account_management",
+                                     "log_name":  "Security",
+                                     "event_id":  4726,
+                                     "header_record_id":  2646,
+                                     "time_created_utc":  "2026-12-18T04:21:30.3067540Z",
+                                     "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Account: \tSecurity ID:\t\tS"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0003-svc",
+                                     "category":  "service_install",
+                                     "log_name":  "System",
+                                     "event_id":  7045,
+                                     "header_record_id":  1485,
+                                     "time_created_utc":  "2026-12-18T04:21:31.2983035Z",
+                                     "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0003-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0003-task-create",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4698,
+                                     "header_record_id":  2663,
+                                     "time_created_utc":  "2026-12-18T04:21:32.7382862Z",
+                                     "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0003-task-delete",
+                                     "category":  "scheduled_task",
+                                     "log_name":  "Security",
+                                     "event_id":  4699,
+                                     "header_record_id":  2665,
+                                     "time_created_utc":  "2026-12-18T04:21:33.9423562Z",
+                                     "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                 },
+                                 {
+                                     "marker_id":  "mimikatz-clear-M2-run-001-0003-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2383,
+                                     "time_created_utc":  "2026-12-18T04:20:00.4590694Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 }
+                             ],
+    "gaps":  [
+
+             ],
+    "m_post_tampering_event_count":  0,
+    "tool_versions":  {
+                          "generator_script_version":  "Generate-Ledger.ps1 v0.2",
+                          "note":  "recovery tool versions filled in by the technique-runner script, not here"
+                      }
+}
