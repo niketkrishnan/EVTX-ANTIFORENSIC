@@ -1,0 +1,240 @@
+﻿{
+    "script_version":  "Techniques-Common.ps1 v0.1 (post-AMSI-split)",
+    "scenario_id":  "wevtutil-cl-M2",
+    "run_id":  "run-001",
+    "technique":  "wevtutil_cl",
+    "target_log":  "Security",
+    "generated_at_utc":  "2026-12-18T05:00:13.9565580Z",
+    "before_capture":  {
+                           "export_path":  "Z:\\EVTX-Ledger\\wevtutil-cl-M2_run-001\\before_Security.evtx",
+                           "sha256":  "43AA914BCA8F5D37EC6C057F7FBE54A67E7442AA163F519975684ACDE7D78DA3",
+                           "size_bytes":  3215360,
+                           "record_count":  2501
+                       },
+    "after_capture":  {
+                          "export_path":  "Z:\\EVTX-Ledger\\wevtutil-cl-M2_run-001\\after_Security.evtx",
+                          "sha256":  "0C902B9F2E59D7C928C9396C3FF439F5C1B2F411D50012DFEB17FD69215A4927",
+                          "size_bytes":  4263936,
+                          "record_count":  3136
+                      },
+    "technique_output":  "",
+    "technique_error":  null,
+    "ledger":  {
+                   "scenario_id":  "wevtutil-cl-M2",
+                   "run_id":  "run-001",
+                   "generated_at_utc":  "2026-12-18T04:40:58.4574830Z",
+                   "environment":  {
+                                       "os_name":  "Microsoft Windows Server 2022 Standard Evaluation",
+                                       "os_version":  "10.0.20348",
+                                       "system_locale":  "en-US",
+                                       "time_zone":  "India Standard Time",
+                                       "snapshot_name":  "clean-baseline-tools-installed"
+                                   },
+                   "disk_config":  {
+                                       "disk_type":  "virtual (VirtualBox VDI, SATA, SSD-emulated)",
+                                       "trim_state":  null,
+                                       "disk_image_hash_before":  null,
+                                       "disk_image_hash_after":  null
+                                   },
+                   "technique":  "wevtutil_cl",
+                   "pre_tampering_events":  [
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0001-proc",
+                                                    "category":  "process_creation",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4688,
+                                                    "header_record_id":  2392,
+                                                    "time_created_utc":  "2026-12-18T04:40:58.8616550Z",
+                                                    "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Subject: \tSec"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0001-acct-create",
+                                                    "category":  "account_management",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4720,
+                                                    "header_record_id":  2403,
+                                                    "time_created_utc":  "2026-12-18T04:41:02.4064082Z",
+                                                    "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  New Account: \tSecurity ID:\t\tS-1-"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0001-acct-delete",
+                                                    "category":  "account_management",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4726,
+                                                    "header_record_id":  2413,
+                                                    "time_created_utc":  "2026-12-18T04:41:04.3590861Z",
+                                                    "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Account: \tSecurity ID:\t\tS"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0001-svc",
+                                                    "category":  "service_install",
+                                                    "log_name":  "System",
+                                                    "event_id":  7045,
+                                                    "header_record_id":  1480,
+                                                    "time_created_utc":  "2026-12-18T04:41:06.1057967Z",
+                                                    "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0001-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0001-task-create",
+                                                    "category":  "scheduled_task",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4698,
+                                                    "header_record_id":  2419,
+                                                    "time_created_utc":  "2026-12-18T04:41:08.1054948Z",
+                                                    "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0001-task-delete",
+                                                    "category":  "scheduled_task",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4699,
+                                                    "header_record_id":  2422,
+                                                    "time_created_utc":  "2026-12-18T04:41:09.9965435Z",
+                                                    "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0001-logon",
+                                                    "category":  "logon",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4624,
+                                                    "header_record_id":  2393,
+                                                    "time_created_utc":  "2026-12-18T04:41:00.0048762Z",
+                                                    "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0002-proc",
+                                                    "category":  "process_creation",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4688,
+                                                    "header_record_id":  2423,
+                                                    "time_created_utc":  "2026-12-18T04:41:12.3866271Z",
+                                                    "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Subject: \tSec"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0002-acct-create",
+                                                    "category":  "account_management",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4720,
+                                                    "header_record_id":  2427,
+                                                    "time_created_utc":  "2026-12-18T04:41:15.8870850Z",
+                                                    "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  New Account: \tSecurity ID:\t\tS-1-"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0002-acct-delete",
+                                                    "category":  "account_management",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4726,
+                                                    "header_record_id":  2437,
+                                                    "time_created_utc":  "2026-12-18T04:41:18.1028643Z",
+                                                    "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Account: \tSecurity ID:\t\tS"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0002-svc",
+                                                    "category":  "service_install",
+                                                    "log_name":  "System",
+                                                    "event_id":  7045,
+                                                    "header_record_id":  1484,
+                                                    "time_created_utc":  "2026-12-18T04:41:19.8775607Z",
+                                                    "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0002-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0002-task-create",
+                                                    "category":  "scheduled_task",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4698,
+                                                    "header_record_id":  2446,
+                                                    "time_created_utc":  "2026-12-18T04:41:21.9003929Z",
+                                                    "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0002-task-delete",
+                                                    "category":  "scheduled_task",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4699,
+                                                    "header_record_id":  2454,
+                                                    "time_created_utc":  "2026-12-18T04:41:23.9517932Z",
+                                                    "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0002-logon",
+                                                    "category":  "logon",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4624,
+                                                    "header_record_id":  2393,
+                                                    "time_created_utc":  "2026-12-18T04:41:00.0048762Z",
+                                                    "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0003-proc",
+                                                    "category":  "process_creation",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4688,
+                                                    "header_record_id":  2457,
+                                                    "time_created_utc":  "2026-12-18T04:41:25.1578461Z",
+                                                    "raw_message_excerpt":  "A new process has been created.  Creator Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Subject: \tSec"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0003-acct-create",
+                                                    "category":  "account_management",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4720,
+                                                    "header_record_id":  2461,
+                                                    "time_created_utc":  "2026-12-18T04:41:26.6669269Z",
+                                                    "raw_message_excerpt":  "A user account was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  New Account: \tSecurity ID:\t\tS-1-"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0003-acct-delete",
+                                                    "category":  "account_management",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4726,
+                                                    "header_record_id":  2473,
+                                                    "time_created_utc":  "2026-12-18T04:41:28.6065237Z",
+                                                    "raw_message_excerpt":  "A user account was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Target Account: \tSecurity ID:\t\tS"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0003-svc",
+                                                    "category":  "service_install",
+                                                    "log_name":  "System",
+                                                    "event_id":  7045,
+                                                    "header_record_id":  1485,
+                                                    "time_created_utc":  "2026-12-18T04:41:30.2506268Z",
+                                                    "raw_message_excerpt":  "A service was installed in the system.  Service Name:  LedgerSvc0003-run-001 Service File Name:  C:\\Windows\\System32\\svchost.exe Service Type:  user mode service Service Start Type:  demand start Serv"
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0003-task-create",
+                                                    "category":  "scheduled_task",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4698,
+                                                    "header_record_id":  2486,
+                                                    "time_created_utc":  "2026-12-18T04:41:32.6436866Z",
+                                                    "raw_message_excerpt":  "A scheduled task was created.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0003-task-delete",
+                                                    "category":  "scheduled_task",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4699,
+                                                    "header_record_id":  2492,
+                                                    "time_created_utc":  "2026-12-18T04:41:34.7140355Z",
+                                                    "raw_message_excerpt":  "A scheduled task was deleted.  Subject: \tSecurity ID:\t\tS-1-5-21-171098658-556517777-2040887046-1000 \tAccount Name:\t\tadmin \tAccount Domain:\t\tEVTX-LAB \tLogon ID:\t\t0x18E0A  Task Information: \tTask Name: "
+                                                },
+                                                {
+                                                    "marker_id":  "wevtutil-cl-M2-run-001-0003-logon",
+                                                    "category":  "logon",
+                                                    "log_name":  "Security",
+                                                    "event_id":  4624,
+                                                    "header_record_id":  2393,
+                                                    "time_created_utc":  "2026-12-18T04:41:00.0048762Z",
+                                                    "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                                }
+                                            ],
+                   "gaps":  [
+
+                            ],
+                   "m_post_tampering_event_count":  0,
+                   "tool_versions":  {
+                                         "generator_script_version":  "Generate-Ledger.ps1 v0.2",
+                                         "note":  "recovery tool versions filled in by the technique-runner script, not here"
+                                     }
+               }
+}
