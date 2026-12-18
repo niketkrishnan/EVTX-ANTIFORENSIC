@@ -102,7 +102,8 @@ function Invoke-TechniqueRun {
         [string]$RepoRoot = "Z:\",
         [string]$OutputPath = "Z:\EVTX-Ledger",
         [string]$SnapshotName = "clean-baseline-with-shared-folder",
-	[int]$DelaySeconds = 0
+        [int]$DelaySeconds = 0,
+        [switch]$ActivityLoad
     )
 
     $ErrorActionPreference = "Stop"
@@ -143,10 +144,25 @@ function Invoke-TechniqueRun {
         Write-Warning "Technique application raised an error: $techniqueError"
     }
 	
-    # --- Step 3b: optional delay before AFTER capture (M-value experiments; default 0 = identical to original M0 behaviour) ---
+        # --- Step 3b: optional delay before AFTER capture (M-value experiments; default 0 = identical to original M0 behaviour) ---
     if ($DelaySeconds -gt 0) {
-        Write-Host "--- Waiting $DelaySeconds seconds before capturing AFTER state (M-value run) ---"
-        Start-Sleep -Seconds $DelaySeconds
+        if ($ActivityLoad) {
+            Write-Host "--- Generating activity load for $DelaySeconds seconds before capturing AFTER state (M2 run) ---"
+            $loadStopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+            $loadIteration = 0
+            while ($loadStopwatch.Elapsed.TotalSeconds -lt $DelaySeconds) {
+                $loadIteration++
+                Write-Host "    load burst $loadIteration (elapsed $([int]$loadStopwatch.Elapsed.TotalSeconds)s / $DelaySeconds s)"
+                & $generatorPath -ScenarioId "$ScenarioId-load-$loadIteration" -RunId $RunId -MarkerCount 10 -OutputPath $OutputPath -SnapshotName $SnapshotName | Out-Null
+                $sleepChunk = [Math]::Min(10, [Math]::Max(0, $DelaySeconds - $loadStopwatch.Elapsed.TotalSeconds))
+                if ($sleepChunk -gt 0) { Start-Sleep -Seconds $sleepChunk }
+            }
+            $loadStopwatch.Stop()
+            Write-Host "--- Activity load complete: $loadIteration bursts over $([int]$loadStopwatch.Elapsed.TotalSeconds)s ---"
+        } else {
+            Write-Host "--- Waiting $DelaySeconds seconds before capturing AFTER state (M-value run) ---"
+            Start-Sleep -Seconds $DelaySeconds
+        }
     }
 
     

@@ -37,7 +37,10 @@ param(
 
     [string]$OutputPath = "Z:\EVTX-Ledger",
 
-    [string]$SnapshotName = "clean-baseline-with-shared-folder"
+    [string]$SnapshotName = "clean-baseline-with-shared-folder",
+
+    [switch]$ActivityLoad
+
 )
 
 $ErrorActionPreference = "Stop"
@@ -47,8 +50,7 @@ $action = {
     param($TargetLog, $RepoRoot)
     wevtutil cl $TargetLog
 }
-
 Invoke-TechniqueRun -ScenarioId $ScenarioId -RunId $RunId -Technique "wevtutil_cl" `
     -TechniqueAction $action -TargetLog $TargetLog -MarkerCount $MarkerCount `
     -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName `
-    -DelaySeconds $DelaySeconds
+    -DelaySeconds $DelaySeconds -ActivityLoad:$ActivityLoad
