@@ -42,11 +42,15 @@ param(
 
     [int]$MarkerCount = 3,
 
+    [int]$DelaySeconds = 0,
+
     [string]$RepoRoot = "Z:\",
 
     [string]$OutputPath = "Z:\EVTX-Ledger",
 
-    [string]$SnapshotName = "clean-baseline-with-shared-folder"
+    [string]$SnapshotName = "clean-baseline-with-shared-folder",
+
+    [switch]$ActivityLoad
 )
 
 $ErrorActionPreference = "Stop"
@@ -64,4 +68,13 @@ $action = {
 
 Invoke-TechniqueRun -ScenarioId $ScenarioId -RunId $RunId -Technique "invoke_phant0m" `
     -TechniqueAction $action -TargetLog $TargetLog -MarkerCount $MarkerCount `
-    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName
+    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName `
+    -DelaySeconds $DelaySeconds -ActivityLoad:$ActivityLoad
+
+if ($DelaySeconds -gt 0 -and -not $ActivityLoad) {
+    Write-Host "--- Post-delay persistence check: re-running Generate-Ledger.ps1 to test if logging has recovered ---"
+    $generatorPath = Join-Path $RepoRoot "src\generator\Generate-Ledger.ps1"
+    & $generatorPath -ScenarioId "$ScenarioId-postcheck" -RunId $RunId -MarkerCount 1 -OutputPath $OutputPath -SnapshotName $SnapshotName
+} elseif ($DelaySeconds -gt 0 -and $ActivityLoad) {
+    Write-Host "--- ActivityLoad run: persistence already probed continuously via the load bursts in Techniques-Common.ps1 -- check each ledger_$ScenarioId-load-*.json's gaps array ---"
+}

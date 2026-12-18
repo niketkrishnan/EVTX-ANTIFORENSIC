@@ -32,7 +32,9 @@ param(
 
     [string]$SnapshotName = "clean-baseline-with-shared-folder",
 
-    [int]$DelaySeconds = 0
+    [int]$DelaySeconds = 0,
+
+    [switch]$ActivityLoad
 )
 
 $ErrorActionPreference = "Stop"
@@ -45,4 +47,4 @@ $action = {
 
 Invoke-TechniqueRun -ScenarioId $ScenarioId -RunId $RunId -Technique "clear_eventlog" `
     -TechniqueAction $action -TargetLog $TargetLog -MarkerCount $MarkerCount `
-    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName -DelaySeconds $DelaySeconds
+    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName -DelaySeconds $DelaySeconds -ActivityLoad:$ActivityLoad
