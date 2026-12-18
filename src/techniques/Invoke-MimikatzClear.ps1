@@ -44,7 +44,9 @@ param(
 
     [string]$OutputPath = "Z:\EVTX-Ledger",
 
-    [string]$SnapshotName = "clean-baseline-with-shared-folder"
+    [string]$SnapshotName = "clean-baseline-with-shared-folder",
+
+    [int]$DelaySeconds = 0
 )
 
 $ErrorActionPreference = "Stop"
@@ -76,4 +78,4 @@ $action = {
 
 Invoke-TechniqueRun -ScenarioId $ScenarioId -RunId $RunId -Technique "mimikatz_clear" `
     -TechniqueAction $action -TargetLog $TargetLog -MarkerCount $MarkerCount `
-    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName
+    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName -DelaySeconds $DelaySeconds
