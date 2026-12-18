@@ -1,8 +1,16 @@
 technique,run_id,file_variant,evtx_dump,libevtx,velociraptor,evtxecmd,confirmed,single_source_unconfirmed,absent_but_byte_present,implausible_filtered,pre_clear_residual_total,ledger_clear_boundary
+clear-eventlog-M1,run-001,before,2368,0,2368,2368,2368,0,0,0,2367,2367
+clear-eventlog-M1,run-001,after,52,0,52,52,52,0,35,0,0,2367
+clear-eventlog-M1,run-002,before,2370,0,2370,2370,2370,0,0,0,2370,2370
+clear-eventlog-M1,run-002,after,65,0,65,65,65,0,0,0,0,2370
+clear-eventlog-M1,run-003,before,2361,0,2361,2361,2361,0,0,0,2361,2361
+clear-eventlog-M1,run-003,after,89,0,89,89,89,0,0,0,0,2361
 clear-eventlog-M2,run-001,before,2765,0,2765,2765,2765,0,0,2,2765,2765
 clear-eventlog-M2,run-001,after,3662,0,3662,3662,3662,0,0,1,0,2765
 invoke-phant0m-M2,run-001,before,2539,0,2539,2539,2539,0,0,0,2536,2536
 invoke-phant0m-M2,run-001,after,2570,0,2570,2570,2570,0,0,0,2536,2536
+mimikatz-clear-M1,run-001,before,2361,0,2361,2361,2361,0,0,0,2361,2361
+mimikatz-clear-M1,run-001,after,15,0,15,15,15,0,2,0,0,2361
 mimikatz-clear-M2,run-001,before,2667,0,2667,2667,2667,0,0,0,2665,2665
 mimikatz-clear-M2,run-001,after,3154,0,3154,3154,3154,0,0,0,0,2665
 wevtutil-cl-M1,run-001,before,2869,0,2869,2869,2869,0,0,0,2867,2867
