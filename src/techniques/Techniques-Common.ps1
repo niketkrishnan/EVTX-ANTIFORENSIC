@@ -101,7 +101,8 @@ function Invoke-TechniqueRun {
         [int]$MarkerCount = 3,
         [string]$RepoRoot = "Z:\",
         [string]$OutputPath = "Z:\EVTX-Ledger",
-        [string]$SnapshotName = "clean-baseline-with-shared-folder"
+        [string]$SnapshotName = "clean-baseline-with-shared-folder",
+	[int]$DelaySeconds = 0
     )
 
     $ErrorActionPreference = "Stop"
@@ -141,7 +142,14 @@ function Invoke-TechniqueRun {
         $techniqueError = $_.Exception.Message
         Write-Warning "Technique application raised an error: $techniqueError"
     }
+	
+    # --- Step 3b: optional delay before AFTER capture (M-value experiments; default 0 = identical to original M0 behaviour) ---
+    if ($DelaySeconds -gt 0) {
+        Write-Host "--- Waiting $DelaySeconds seconds before capturing AFTER state (M-value run) ---"
+        Start-Sleep -Seconds $DelaySeconds
+    }
 
+    
     # --- Step 4: capture AFTER state ---
     Write-Host "--- Capturing AFTER state ---"
     $afterExportPath = Join-Path $runDir "after_$TargetLog.evtx"

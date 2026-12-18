@@ -31,6 +31,8 @@ param(
 
     [int]$MarkerCount = 3,
 
+    [int]$DelaySeconds = 0,
+
     [string]$RepoRoot = "Z:\",
 
     [string]$OutputPath = "Z:\EVTX-Ledger",
@@ -48,4 +50,5 @@ $action = {
 
 Invoke-TechniqueRun -ScenarioId $ScenarioId -RunId $RunId -Technique "wevtutil_cl" `
     -TechniqueAction $action -TargetLog $TargetLog -MarkerCount $MarkerCount `
-    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName
+    -RepoRoot $RepoRoot -OutputPath $OutputPath -SnapshotName $SnapshotName `
+    -DelaySeconds $DelaySeconds
