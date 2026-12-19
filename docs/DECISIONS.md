@@ -21,7 +21,7 @@ Format: `D-nnn | date | decision | rationale | who approved`
 ## Open questions pending student/advisor input
 
 - Mimikatz `event::clear` — **resolved, see D-007.**
-- Velociraptor `carve_evtx` PR #5063 merge status — still unverified (GitHub API rate-limited when last tried, per `docs/TOOLS.md`); re-check before Phase V version-drift work.
+- Velociraptor `carve_evtx` PR #5063 merge status — **resolved.** `carve_evtx` is live, documented functionality in the current release (confirmed via `docs.velociraptor.app`) and was run successfully multiple times in Phase T/C5 work (v0.77.4, SHA-256 `38adab21db7cd5850770ad9123061bd94375e1af85fbe826837ceb831e2ce01a`, matching the hash already recorded in `docs/TOOLS.md`). No longer a blocker for Phase V.
 - Which Mimikatz build is actually installed on the lab VM when P0-5 is run — **resolved, see D-007 update (8 Dec 2026): Win32, 2.2.0 (20220919), hash confirmed.**
 - A real operational gotcha found during P0-5, worth remembering for all future VM technique runs: a VirtualBox shared folder is **not** an AV isolation boundary -- the *host's* Defender scans through it just like a local folder, and can quarantine files mid-transfer even when the VM's own Defender is fully disabled. Needed a host-side exclusion/pause, not just a VM-side one. See E-004.
 - Repo is now created, public, and pushed (`https://github.com/niketkrishnan/EVTX-ANTIFORENSIC`) -- this line is now resolved, kept here for history.
