@@ -207,3 +207,20 @@ Success and Failure).
 - [x] Audit settings verified by generating a test event (step 5)
 
 **P0-2 is DONE.**
+
+## 7. TRIM pass-through state (Phase C / CF-1 prerequisite check, 19 Dec 2026)
+
+Section 2 above recommended ticking "Solid-state Drive" (the nonrotational flag)
+on the SATA controller to get TRIM pass-through to the guest, but this was never
+independently confirmed as actually done. Checked directly via:
+
+VBoxManage showvminfo "EVTX-lab" --machinereadable | grep -i nonrotational
+
+Result: storagecontrollername0=SATA, storagecontrollertype0=IntelAhci,
+SATA-nonrotational-0-0=off -- the disk has never been marked as an SSD.
+
+This means every result produced by this project to date (all of T-3, T-4, and
+every T-5/M-series run through 19 Dec 2026) was run with TRIM pass-through
+disabled, without this ever being a deliberate, recorded methodological choice
+until now. See DECISIONS.md D-014 for the retroactive-scope implications and the
+plan for closing CF-1's TRIM-on condition going forward.
