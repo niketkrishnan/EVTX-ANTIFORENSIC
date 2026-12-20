@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/niketkrishnan/EVTX-ANTIFORENSIC/data/schema/record.schema.json",
+  "title": "CanonicalRecord",
+  "description": "A1 (master doc Section 5.4): one tool's reported view of one EVTX record, normalized to a common shape so records from evtx_dump, libevtx, Velociraptor and EvtxECmd can be compared record-for-record. Produced by the adapters in src/adapters/. See docs/SCHEMA.md for field provenance and known per-tool gaps.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_tool",
+    "source_file",
+    "scenario_id",
+    "run_id",
+    "file_variant",
+    "header",
+    "recovery_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "source_tool": {
+      "type": "string",
+      "enum": ["evtx_dump", "libevtx", "velociraptor", "evtxecmd"],
+      "description": "Which adapter produced this record."
+    },
+    "source_file": {
+      "type": "string",
+      "description": "Path to the .evtx file this record was read from (the tool's own output names this; not re-derived)."
+    },
+    "scenario_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "file_variant": {
+      "type": "string",
+      "enum": ["before", "after"]
+    },
+    "header": {
+      "type": "object",
+      "description": "On-disk / header-level fields, per master doc 5.4's 'header vs content' split. NOT every tool exposes every field -- absent fields are null, not fabricated (Rule 12, honesty).",
+      "required": ["event_record_id"],
+      "properties": {
+        "event_record_id": {
+          "type": ["integer", "null"],
+          "description": "The semantic EventRecordId (NOT EvtxECmd's raw on-disk RecordNumber, which resets after a clear and is not comparable across tools -- see docs/SCHEMA.md 'ID spaces'). Null only for libevtx, whose CLI output exposes a sequential export index instead (see docs/SCHEMA.md)."
+        },
+        "chunk_number": { "type": ["integer", "null"] },
+        "timestamp_utc": {
+          "type": ["string", "null"],
+          "description": "ISO 8601, as reported by the tool (not re-parsed from raw FILETIME bytes -- that is the byte-level reference counter's job, a separate, independent ground truth used by scripts/checker.py)."
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "description": "Event-body fields. Sparse by design: richness varies a lot per tool and per record; every field is nullable.",
+      "properties": {
+        "event_id": { "type": ["integer", "null"] },
+        "provider": { "type": ["string", "null"] },
+        "channel": { "type": ["string", "null"], "description": "Log name, e.g. Security." },
+        "computer": { "type": ["string", "null"] },
+        "user_sid": { "type": ["string", "null"] },
+        "raw_excerpt": {
+          "type": ["string", "null"],
+          "description": "Short, human-sanity-check excerpt only -- never used programmatically (mirrors the ledger's own raw_message_excerpt convention in docs/LEDGER_SCHEMA.md)."
+        }
+      }
+    },
+    "recovery_status": {
+      "type": "string",
+      "enum": [
+        "live",
+        "recovered-from-slack",
+        "recovered-from-unallocated",
+        "recovered-from-vss",
+        "retained-not-cleared",
+        "missed"
+      ],
+      "description": "Classified against the run's ledger (docs/LEDGER_SCHEMA.md), see docs/SCHEMA.md for the exact decision rule. 'recovered-from-unallocated' and 'recovered-from-vss' are defined now for schema completeness per the master doc, but no adapter currently assigns them -- this project has not yet run a Phase C (disk/TRIM) or VSS experiment that would distinguish them from 'recovered-from-slack'. Do not infer that data exists for these two values yet. 'retained-not-cleared' means a ledgered pre-tampering record's ID is <= the clear boundary AND present in the after file, but the technique never actually truncated the log (the before-file's own record set is a subset of the after-file's) -- found empirically on an M0 Invoke-Phant0m run, see docs/A4_VALIDATION_REPORT.md. This is NOT a recovery result: nothing was ever removed, so there is nothing to have recovered. Adapters only assign this when a before-file is available to check against; without one they fall back to 'recovered-from-slack', which may overstate recoverability for a non-destructive technique."
+    },
+    "ledger_clear_boundary": {
+      "type": ["integer", "null"],
+      "description": "The header_record_id this record's recovery_status was computed against (highest pre-tampering header_record_id in the ledger). Carried on every record for auditability, so a verdict never has to be taken on faith."
+    }
+  }
+}

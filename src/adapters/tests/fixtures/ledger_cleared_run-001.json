@@ -1,0 +1,26 @@
+{
+  "scenario_id": "fixture-cleared",
+  "run_id": "run-001",
+  "generated_at_utc": "2026-12-01T00:00:00.0000000Z",
+  "environment": {
+    "os_name": "Microsoft Windows Server 2022 Standard Evaluation",
+    "os_version": "10.0.20348",
+    "system_locale": "en-US",
+    "time_zone": "India Standard Time",
+    "snapshot_name": "clean-baseline-tools-installed"
+  },
+  "disk_config": {
+    "disk_type": "virtual (VirtualBox VDI, SATA, SSD-emulated)",
+    "trim_state": null,
+    "disk_image_hash_before": null,
+    "disk_image_hash_after": null
+  },
+  "technique": "wevtutil_cl",
+  "pre_tampering_events": [
+    {"marker_id": "fixture-cleared-run-001-0001", "category": "process_creation", "log_name": "Security", "event_id": 4688, "header_record_id": 100, "time_created_utc": "2026-12-01T00:00:01.0000000Z", "raw_message_excerpt": "test"},
+    {"marker_id": "fixture-cleared-run-001-0002", "category": "logon", "log_name": "Security", "event_id": 4624, "header_record_id": 105, "time_created_utc": "2026-12-01T00:00:02.0000000Z", "raw_message_excerpt": "test"},
+    {"marker_id": "fixture-cleared-run-001-0003", "category": "account_management", "log_name": "Security", "event_id": 4720, "header_record_id": 110, "time_created_utc": "2026-12-01T00:00:03.0000000Z", "raw_message_excerpt": "test"}
+  ],
+  "m_post_tampering_event_count": 1,
+  "tool_versions": {"generator_script_version": "Generate-Ledger.ps1 v0.1", "note": "test fixture"}
+}

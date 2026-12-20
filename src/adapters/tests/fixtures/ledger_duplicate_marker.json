@@ -1,0 +1,15 @@
+{
+  "scenario_id": "fixture-duplicate-marker",
+  "run_id": "run-001",
+  "generated_at_utc": "2026-12-01T00:00:00.0000000Z",
+  "environment": {"os_name": "x", "os_version": "x", "system_locale": "x", "time_zone": "x", "snapshot_name": "x"},
+  "disk_config": {"disk_type": "x", "trim_state": null, "disk_image_hash_before": null, "disk_image_hash_after": null},
+  "technique": "wevtutil_cl",
+  "pre_tampering_events": [
+    {"marker_id": "fixture-0001-logon", "category": "logon", "log_name": "Security", "event_id": 4624, "header_record_id": 1698, "time_created_utc": "2026-12-01T00:00:00Z", "raw_message_excerpt": "x"},
+    {"marker_id": "fixture-0002-logon", "category": "logon", "log_name": "Security", "event_id": 4624, "header_record_id": 1698, "time_created_utc": "2026-12-01T00:00:00Z", "raw_message_excerpt": "x"},
+    {"marker_id": "fixture-0003-process", "category": "process_creation", "log_name": "Security", "event_id": 4688, "header_record_id": 1700, "time_created_utc": "2026-12-01T00:00:01Z", "raw_message_excerpt": "x"}
+  ],
+  "m_post_tampering_event_count": 0,
+  "tool_versions": {"generator_script_version": "test", "note": "mirrors real M0 wevtutil-cl-run-001's duplicate header_record_id 1698 bug"}
+}

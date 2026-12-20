@@ -1,0 +1,40 @@
+Record 1
+<?xml version="1.0" encoding="utf-8"?>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <EventID>4688</EventID>
+    <TimeCreated SystemTime="2026-12-01T00:00:01.0000000Z"/>
+    <EventRecordID>100</EventRecordID>
+    <Channel>Security</Channel>
+  </System>
+</Event>
+Record 2
+<?xml version="1.0" encoding="utf-8"?>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <EventID>4624</EventID>
+    <TimeCreated SystemTime="2026-12-01T00:00:02.0000000Z"/>
+    <EventRecordID>105</EventRecordID>
+    <Channel>Security</Channel>
+  </System>
+</Event>
+Record 3
+<?xml version="1.0" encoding="utf-8"?>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <EventID>4720</EventID>
+    <TimeCreated SystemTime="2026-12-01T00:00:03.0000000Z"/>
+    <EventRecordID>110</EventRecordID>
+    <Channel>Security</Channel>
+  </System>
+</Event>
+Record 4
+<?xml version="1.0" encoding="utf-8"?>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <EventID>1102</EventID>
+    <TimeCreated SystemTime="2026-12-01T01:00:00.0000000Z"/>
+    <EventRecordID>1794</EventRecordID>
+    <Channel>Security</Channel>
+  </System>
+</Event>

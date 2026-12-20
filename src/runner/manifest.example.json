@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "wevtutil-cl",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "data/recovery-results/evtx_dump_carve/wevtutil-cl-run-001_after_carve_recover.xml",
+    "_comment": "scenario_id is the bare technique id, matching data/results/wevtutil-cl-run-001/ledger_wevtutil-cl_run-001.json -- NOT 'wevtutil-cl-run-001' (that's scenario_id + '-' + run_id, used only as the results folder name)."
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "wevtutil-cl",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "data/recovery-results/velociraptor/wevtutil-cl-run-001_after.jsonl"
+  },
+  {
+    "tool": "evtxecmd",
+    "tool_version": "2026.11.0",
+    "scenario_id": "wevtutil-cl",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "data/recovery-results/evtxecmd/wevtutil-cl-run-001_after/20261212120742_EvtxECmd_Output.json",
+    "_comment2": "no 'command' field -- EvtxECmd is Windows-only and was run on the lab VM; this entry ingests its already-produced output (status: invoked_externally). See docs/SCHEMA.md 'Known gaps'."
+  }
+]
