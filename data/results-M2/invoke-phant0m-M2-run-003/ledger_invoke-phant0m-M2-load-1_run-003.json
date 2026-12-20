@@ -1,0 +1,538 @@
+﻿{
+    "scenario_id":  "invoke-phant0m-M2-load-1",
+    "run_id":  "run-003",
+    "generated_at_utc":  "2026-12-20T08:31:10.3888361Z",
+    "environment":  {
+                        "os_name":  "Microsoft Windows Server 2022 Standard Evaluation",
+                        "os_version":  "10.0.20348",
+                        "system_locale":  "en-US",
+                        "time_zone":  "India Standard Time",
+                        "snapshot_name":  "clean-baseline-tools-installed"
+                    },
+    "disk_config":  {
+                        "disk_type":  "virtual (VirtualBox VDI, SATA, SSD-emulated)",
+                        "trim_state":  null,
+                        "disk_image_hash_before":  null,
+                        "disk_image_hash_after":  null
+                    },
+    "technique":  null,
+    "pre_tampering_events":  [
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0001-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0002-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0003-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0004-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0005-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0006-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0007-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0008-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0009-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 },
+                                 {
+                                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0010-logon",
+                                     "category":  "logon",
+                                     "log_name":  "Security",
+                                     "event_id":  4624,
+                                     "header_record_id":  2420,
+                                     "time_created_utc":  "2026-12-20T08:30:05.6606408Z",
+                                     "raw_message_excerpt":  "An account was successfully logged on.  Subject: \tSecurity ID:\t\tS-1-5-18 \tAccount Name:\t\tEVTX-LAB$ \tAccount Domain:\t\tWORKGROUP \tLogon ID:\t\t0x3E7  Logon Information: \tLogon Type:\t\t5 \tRestricted Admin M"
+                                 }
+                             ],
+    "gaps":  [
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0001-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0001-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0001-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0001",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0001-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0001",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0001-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0001-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0001-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0001-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0001-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0001-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0002-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0002-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0002-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0002",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0002-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0002",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0002-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0002-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0002-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0002-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0002-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0002-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0003-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0003-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0003-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0003-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0003-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0003-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0003-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0003-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0003-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0003-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0004-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0004-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0004-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0004",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0004-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0004",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0004-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0004-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0004-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0004-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0004-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0004-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0005-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0005-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0005-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0005",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0005-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0005",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0005-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0005-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0005-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0005-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0005-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0005-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0006-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0006-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0006-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0006",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0006-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0006",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0006-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0006-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0006-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0006-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0006-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0006-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0007-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0007-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0007-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0007",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0007-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0007",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0007-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0007-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0007-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0007-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0007-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0007-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0008-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0008-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0008-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0008",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0008-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0008",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0008-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0008-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0008-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0008-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0008-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0008-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0009-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0009-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0009-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0009",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0009-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0009",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0009-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0009-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0009-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0009-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0009-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0009-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0010-proc",
+                     "category":  "process_creation",
+                     "log_name":  "Security",
+                     "expected_content":  "LEDGER-MARKER-invoke-phant0m-M2-load-1-run-003-0010-proc",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0010-acct-create",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0010",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0010-acct-delete",
+                     "category":  "account_management",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTest0010",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0010-svc",
+                     "category":  "service_install",
+                     "log_name":  "System",
+                     "expected_content":  "LedgerSvc0010-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0010-task-create",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0010-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 },
+                 {
+                     "marker_id":  "invoke-phant0m-M2-load-1-run-003-0010-task-delete",
+                     "category":  "scheduled_task",
+                     "log_name":  "Security",
+                     "expected_content":  "LedgerTask0010-run-003",
+                     "note":  "No event found that was both newer than our baseline RecordId and contained the expected marker text. Real gap -- do not assume success."
+                 }
+             ],
+    "m_post_tampering_event_count":  0,
+    "tool_versions":  {
+                          "generator_script_version":  "Generate-Ledger.ps1 v0.2",
+                          "note":  "recovery tool versions filled in by the technique-runner script, not here"
+                      }
+}
