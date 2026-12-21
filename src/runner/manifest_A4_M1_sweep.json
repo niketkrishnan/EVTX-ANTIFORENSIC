@@ -1,0 +1,386 @@
+[
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/clear-eventlog-M1-run-001_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/clear-eventlog-M1-run-001_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/clear-eventlog-M1-run-001_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/clear-eventlog-M1-run-001_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/clear-eventlog-M1-run-002_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/clear-eventlog-M1-run-002_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/clear-eventlog-M1-run-002_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/clear-eventlog-M1-run-002_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/clear-eventlog-M1-run-003_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/clear-eventlog-M1-run-003_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/clear-eventlog-M1-run-003_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "clear-eventlog-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/clear-eventlog-M1-run-003_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/invoke-phant0m-M1-run-001_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/invoke-phant0m-M1-run-001_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/invoke-phant0m-M1-run-001_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/invoke-phant0m-M1-run-001_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/invoke-phant0m-M1-run-002_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/invoke-phant0m-M1-run-002_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/invoke-phant0m-M1-run-002_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/invoke-phant0m-M1-run-002_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/invoke-phant0m-M1-run-003_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/invoke-phant0m-M1-run-003_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/invoke-phant0m-M1-run-003_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "invoke-phant0m-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/invoke-phant0m-M1-run-003_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/mimikatz-clear-M1-run-001_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/mimikatz-clear-M1-run-001_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/mimikatz-clear-M1-run-001_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/mimikatz-clear-M1-run-001_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/mimikatz-clear-M1-run-002_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/mimikatz-clear-M1-run-002_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/mimikatz-clear-M1-run-002_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/mimikatz-clear-M1-run-002_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/mimikatz-clear-M1-run-003_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/mimikatz-clear-M1-run-003_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/mimikatz-clear-M1-run-003_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "mimikatz-clear-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/mimikatz-clear-M1-run-003_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/wevtutil-cl-M1-run-001_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-001",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/wevtutil-cl-M1-run-001_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/wevtutil-cl-M1-run-001_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-001",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/wevtutil-cl-M1-run-001_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/wevtutil-cl-M1-run-002_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-002",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/wevtutil-cl-M1-run-002_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/wevtutil-cl-M1-run-002_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-002",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/wevtutil-cl-M1-run-002_after.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/wevtutil-cl-M1-run-003_before_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-003",
+    "file_variant": "before",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/wevtutil-cl-M1-run-003_before.jsonl"
+  },
+  {
+    "tool": "evtx_dump",
+    "tool_version": "0.16.1",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/evtx_dump_carve/wevtutil-cl-M1-run-003_after_carve_recover.xml"
+  },
+  {
+    "tool": "velociraptor",
+    "tool_version": "0.77.4",
+    "scenario_id": "wevtutil-cl-M1",
+    "run_id": "run-003",
+    "file_variant": "after",
+    "output_path": "/tmp/m123-recovery-results/velociraptor/wevtutil-cl-M1-run-003_after.jsonl"
+  }
+]

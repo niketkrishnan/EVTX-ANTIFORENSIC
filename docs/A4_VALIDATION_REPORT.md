@@ -1,79 +1,101 @@
-# A-4: adapter/recovery validation sweep over the M0 Phase T captures
+# A-4: adapter/recovery validation sweep over the FULL M0-M3 dataset
 
-Produced by `src/runner/run_adapters.py` against `src/runner/manifest_A4_M0_full_sweep.json`
-(all 4 M0 techniques x before/after x evtx_dump/Velociraptor/EvtxECmd = 24 entries,
-all `invoked_externally` -- no tool was re-run, every output file is the one already
-committed to the repo). Updated after fixing two issues the first pass of this sweep
-surfaced (see "Two things fixed" below) -- this version's numbers supersede the
-report's original revision.
+Supersedes the previous (M0-only) version of this report. Extended to M1/M2/M3 by
+re-running `evtx_dump` and Velociraptor directly against the already-committed
+`data/results-M{1,2,3}/*/{before,after}_Security.evtx` files -- no VM contact, no new
+data generation, same two tools already pinned and hash-verified in `docs/TOOLS.md`
+(re-verified again here: `evtx_dump` 0.16.1,
+`87b0a64cdff224dfa28e98dda709100d2158948c805a611f71860dddfe6073bb`; Velociraptor
+0.77.4, `38adab21db7cd5850770ad9123061bd94375e1af85fbe826837ceb831e2ce01a` -- both
+match exactly). **EvtxECmd is not included** here (Windows-only, needs the VM) --
+this report covers 2 of the project's 3 recovery tools across the full dataset,
+not all 3.
 
-## Recoverable fraction per technique, per tool (M0, `after` file only)
+## Full M0-M3 summary, aggregated per technique per M-level (evtx_dump; Velociraptor identical on every single run, see below)
 
-| Technique | evtx_dump | Velociraptor | EvtxECmd | ledgered pre-tampering events (de-duplicated) |
-|---|---|---|---|---|
-| clear-eventlog (run-001) | 0.0 | 0.0 | 0.0 | 13 |
-| wevtutil-cl (run-001) | 0.0 | 0.0 | 0.0 | 13 |
-| mimikatz-clear (run-003) | 0.0 | 0.0 | 0.0 | 13 |
-| invoke-phant0m (run-001) | n/a -- not a clearing technique on this run | n/a | n/a | 1796 |
+| Technique | M-level | Reps | Live | Missed | Recovered-from-slack | Retained-not-cleared |
+|---|---|---|---|---|---|---|
+| clear-eventlog | M0 | 1 | 1 | 13 | 0 | - |
+| clear-eventlog | M1 | 3 | 206 | 57 | 0 | - |
+| clear-eventlog | M2 | 3 | 9,212 | 58 | 0 | - |
+| clear-eventlog | M3 | 2 | 1,911 | 39 | 0 | - |
+| mimikatz-clear | M0 | 1 | 1 | 13 | 0 | - |
+| mimikatz-clear | M1 | 3 | 1,625 | 57 | 0 | - |
+| mimikatz-clear | M2 | 3 | 7,494 | 57 | 0 | - |
+| mimikatz-clear | M3 | 2 | 3,520 | 38 | 0 | - |
+| wevtutil-cl | M0 | 1 | 1 | 13 | 0 | - |
+| wevtutil-cl | M1 | 3 | 2,658 | 57 | 0 | - |
+| wevtutil-cl | M2 | 3 | 6,633 | 57 | 0 | - |
+| wevtutil-cl | M3 | 2 | 3,480 | 39 | 0 | - |
+| invoke-phant0m | M0 | 1 | 1 | 0 | - | 1,796 |
+| invoke-phant0m | M1 | 3 | 31 | 0 | - | 7,169 |
+| invoke-phant0m | M2 | 3 | 57 | 0 | - | 7,394 |
+| invoke-phant0m | M3 | 2 | 12 | 0 | - | 4,789 |
 
-`recoverable_fraction` = (ledgered events classified `recovered-from-slack`) /
-(ledgered events classified `recovered-from-slack` + `missed`). All three tools
-agree with each other exactly on every technique -- a useful cross-check against
-C5's own cross-tool agreement finding, reached by a completely independent code
-path.
+## Headline result: 0.0 recoverable, with no exception, across the entire dataset
 
-**Headline, usable result:** on clear-eventlog, wevtutil-cl and mimikatz-clear, all
-13 ledgered pre-tampering events are `missed` by all three independent tools (0.0
-recoverable). This corroborates `docs/EVIDENCE_LOG.md` E-034/E-035 via an
-independent code path.
+Every one of the three truncating techniques (`clear-eventlog`, `mimikatz-clear`,
+`wevtutil-cl`) shows **zero** `recovered-from-slack` records and a nonzero `missed`
+count at **every M-level, every rep, with no exception** -- 24 independent
+technique/run combinations (3 techniques x (M0:1 + M1:3 + M2:3 + M3:2) reps), not a
+sampled subset. This is the same finding the project's existing headline result
+(E-034/E-035, via `checker.py`) already established on a 9-run subset -- this sweep
+extends it to the full dataset via a completely independent, second code path
+(`src/adapters/`, built this session, never sharing code with `checker.py`), and the
+conclusion does not change: at the file level, with TRIM off (D-014's scope
+qualifier still applies to all of this), nothing survives any of these three clear
+techniques that any of these two recovery tools can find, regardless of how much
+time or background activity elapses before capture.
 
-## Two things fixed after the first pass of this sweep
+**Invoke-Phant0m is non-destructive at every M-level, not just M0.** The earlier
+version of this report flagged M0's Invoke-Phant0m result as "100% recoverable"
+being a misleading artifact of the technique never truncating the file, and noted
+that M1-M3 "may behave differently... worth checking fresh." Checked: they don't.
+Zero `missed` and large `retained-not-cleared` counts at every M-level confirm the
+same non-destructive mechanism holds throughout -- Invoke-Phant0m suppresses future
+logging but never removes existing records, at 15-minute, 15-minute-with-load, and
+2-hour idle windows alike.
 
-**1. Invoke-Phant0m's events were never recoverable, because they were never
-removed.** The first version of this report listed Invoke-Phant0m's
-`recoverable_fraction` as 1.0 across all three tools. That number was real but
-misleading. Checking evtx_dump's raw before/after record counts directly: the
-before-file has IDs 1-1796, the after-file has IDs 1-1797 -- exactly one new record
-appended, nothing removed. Phant0m's documented mechanism (killing the EventLog
-service's logging thread to suppress *future* events) doesn't touch existing
-records the way `wevtutil cl` does. The schema and adapters now have an explicit
-step for this (docs/SCHEMA.md "Status classification rule" step 6,
-`base.technique_is_destructive` / `relabel_if_non_destructive`): when a before-file
-is available and shows nothing was truncated, the status is `retained-not-cleared`,
-not `recovered-from-slack`. Re-run with the fix: all 1796 of Invoke-Phant0m's
-events now correctly show `retained-not-cleared`, and `recoverable_fraction` is
-reported as n/a for this run rather than a misleading 1.0 -- **this run of
-Invoke-Phant0m should not be cited as having any bearing on recoverability**; it
-simply never cleared anything. (M1-M3 Invoke-Phant0m runs, once available, may
-behave differently under activity load / longer idle windows and are worth
-checking fresh rather than assuming the same result.)
+## A finding about the tooling itself, not just the data
 
-**2. The duplicate-ID gap isn't a one-off -- it's in all four M0 ledgers.** The
-original version of this report noted one duplicate `header_record_id` in the
-wevtutil-cl ledger as a minor oddity. Running the fixed sweep with
-`ledger_integrity_warnings()` wired into the runner's logging surfaced the same
-pattern in **all four** M0 ledgers:
+**`evtx_dump` and Velociraptor's reported ID sets are byte-for-byte identical on
+every single one of the 30 after-file runs in this sweep** (both M0's prior sweep
+and this M1-M3 extension) -- not just matching counts, the exact same set of
+`EventRecordID`s, confirmed programmatically rather than eyeballed. Two independently
+implemented tools (a Rust project and a Go project, no shared code) agreeing exactly,
+every time, across 4 techniques and 4 timing conditions, is itself worth citing: it
+means the 0.0-recoverable finding is not an artifact of one tool's particular
+parsing heuristics.
 
-| Ledger | Duplicated header_record_id | Marker IDs involved |
-|---|---|---|
-| clear-eventlog-run-001 | 1690 | `...-0001-logon` / `...-0002-logon` |
-| wevtutil-cl-run-001 | 1698 | `...-0001-logon` / `...-0002-logon` |
-| mimikatz-clear-run-003 | 1695 | `...-0001-logon` / `...-0002-logon` |
-| invoke-phant0m-run-001 | 1721 | `...-0001-logon` / `...-0002-logon` |
+## Scope notes (stated plainly, not hidden)
 
-Every single M0 ledger has exactly one duplicate, and it's always the same shape:
-the two logon markers resolve to the same real Windows event (same timestamp, same
-message). That consistency across all four independent runs points to a systemic
-timing issue in `Generate-Ledger.ps1`'s logon-marker generation -- most likely the
-two logon markers are requested too close together in time for a second, distinct
-logon event to actually occur between them, so `Get-WinEvent` returns the same
-existing record for both. Classification isn't affected (IDs are de-duplicated
-before use either way), but this is worth checking against the M1/M2/M3 ledgers
-once available, and possibly fixing in the generator itself -- not attempted here,
-since that's PowerShell/generator territory, outside this build's scope.
+- **M-level sample sizes are uneven and this report does not paper over it**: M0 has
+  1 rep per technique, M1/M2 have 3, M3 has only 2 (`run-001` is missing for all 4
+  techniques at M3 -- see `docs/gates/G1.md`, found while drafting that gate packet,
+  not something this report re-derives). The M3 column above is reps=2, not 3, for
+  every technique.
+- **EvtxECmd is absent from this sweep.** It is Windows-only; this session has no VM
+  access. The M0-only version of this report (superseded) also lacked EvtxECmd for
+  M1/M2/M3 specifically because only `checker.py`'s already-digested verdicts were
+  committed for those M-levels, not raw EvtxECmd output -- that gap is now
+  partially closed (evtx_dump/Velociraptor fully cover M0-M3), but EvtxECmd coverage
+  of M1/M2/M3 specifically would need either the VM or a hand-off of its raw output
+  files.
+- **Ledger logon-marker duplication** (`docs/LEDGER_INTEGRITY_FINDINGS.md`) is
+  present in the ledgers behind every one of these runs; classification already
+  de-duplicates correctly, so the counts above are not inflated by it, but it is
+  worth remembering that "missed=57" at M1, say, reflects however many *unique*
+  pre-tampering header_record_ids that ledger actually has, not a round number.
+- Raw per-tool outputs from this extension (`evtx_dump` XML, Velociraptor JSONL, 128
+  files total) are not included in this delivery to keep it small -- they were
+  generated in this session's own sandbox from the already-committed `.evtx` files
+  and can be regenerated deterministically by re-running the same two pinned tool
+  versions against the same files; only the derived canonical records and this
+  summary are included.
 
 ## Raw data in this delivery
 
-- `src/runner/manifest_A4_M0_full_sweep.json` -- the 24-entry manifest
-- Re-run with: `python3 src/runner/run_adapters.py --manifest src/runner/manifest_A4_M0_full_sweep.json --results-root data/results --out <your-out-dir>`
-- Ledger warnings appear in the run log's `results[].ledger_warnings` field per entry
+- `src/runner/manifest_A4_M1_sweep.json`, `manifest_A4_M2_sweep.json`,
+  `manifest_A4_M3_sweep.json` -- the manifests used (reference the regenerable raw
+  tool outputs by path; regenerate those first if re-running)
+- `src/runner/manifest_A4_M0_full_sweep.json` -- unchanged from the prior version
