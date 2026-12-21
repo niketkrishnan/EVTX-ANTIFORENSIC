@@ -18,27 +18,31 @@ not all 3.
 | clear-eventlog | M0 | 1 | 1 | 13 | 0 | - |
 | clear-eventlog | M1 | 3 | 206 | 57 | 0 | - |
 | clear-eventlog | M2 | 3 | 9,212 | 58 | 0 | - |
-| clear-eventlog | M3 | 2 | 1,911 | 39 | 0 | - |
+| clear-eventlog | M3 | 3 | 2,248 | 58 | 0 | - |
 | mimikatz-clear | M0 | 1 | 1 | 13 | 0 | - |
 | mimikatz-clear | M1 | 3 | 1,625 | 57 | 0 | - |
 | mimikatz-clear | M2 | 3 | 7,494 | 57 | 0 | - |
-| mimikatz-clear | M3 | 2 | 3,520 | 38 | 0 | - |
+| mimikatz-clear | M3 | 3 | 5,302 | 57 | 0 | - |
 | wevtutil-cl | M0 | 1 | 1 | 13 | 0 | - |
 | wevtutil-cl | M1 | 3 | 2,658 | 57 | 0 | - |
 | wevtutil-cl | M2 | 3 | 6,633 | 57 | 0 | - |
-| wevtutil-cl | M3 | 2 | 3,480 | 39 | 0 | - |
+| wevtutil-cl | M3 | 3 | 5,151 | 59 | 0 | - |
 | invoke-phant0m | M0 | 1 | 1 | 0 | - | 1,796 |
 | invoke-phant0m | M1 | 3 | 31 | 0 | - | 7,169 |
 | invoke-phant0m | M2 | 3 | 57 | 0 | - | 7,394 |
-| invoke-phant0m | M3 | 2 | 12 | 0 | - | 4,789 |
+| invoke-phant0m | M3 | 3 | 21 | 0 | - | 7,142 |
 
 ## Headline result: 0.0 recoverable, with no exception, across the entire dataset
 
 Every one of the three truncating techniques (`clear-eventlog`, `mimikatz-clear`,
 `wevtutil-cl`) shows **zero** `recovered-from-slack` records and a nonzero `missed`
-count at **every M-level, every rep, with no exception** -- 24 independent
-technique/run combinations (3 techniques x (M0:1 + M1:3 + M2:3 + M3:2) reps), not a
-sampled subset. This is the same finding the project's existing headline result
+count at **every M-level, every rep, with no exception** -- 30 independent
+technique/run combinations (3 techniques x (M0:1 + M1:3 + M2:3 + M3:3) reps), not a
+sampled subset. (M3 originally landed with only 2 of 3 reps -- `run-001` was missing
+from the repo, though not from the VM: it turned out to already exist and just
+hadn't been committed, so no new VM time was needed. Backfilled and independently
+re-verified in this session -- same result, same cross-tool exact agreement, same
+ledger logon-marker duplication pattern as every other run.) This is the same finding the project's existing headline result
 (E-034/E-035, via `checker.py`) already established on a 9-run subset -- this sweep
 extends it to the full dataset via a completely independent, second code path
 (`src/adapters/`, built this session, never sharing code with `checker.py`), and the
@@ -59,21 +63,21 @@ logging but never removes existing records, at 15-minute, 15-minute-with-load, a
 ## A finding about the tooling itself, not just the data
 
 **`evtx_dump` and Velociraptor's reported ID sets are byte-for-byte identical on
-every single one of the 30 after-file runs in this sweep** (both M0's prior sweep
-and this M1-M3 extension) -- not just matching counts, the exact same set of
-`EventRecordID`s, confirmed programmatically rather than eyeballed. Two independently
-implemented tools (a Rust project and a Go project, no shared code) agreeing exactly,
-every time, across 4 techniques and 4 timing conditions, is itself worth citing: it
-means the 0.0-recoverable finding is not an artifact of one tool's particular
-parsing heuristics.
+every single one of the 40 after-file runs in this sweep** (4 techniques x (M0:1 +
+M1:3 + M2:3 + M3:3) reps) -- not just matching counts, the exact same set of
+`EventRecordID`s, confirmed programmatically rather than eyeballed, on all 40, no
+exceptions. Two independently implemented tools (a Rust project and a Go project, no
+shared code) agreeing exactly, every time, across 4 techniques and 4 timing
+conditions, is itself worth citing: it means the 0.0-recoverable finding is not an
+artifact of one tool's particular parsing heuristics.
 
 ## Scope notes (stated plainly, not hidden)
 
-- **M-level sample sizes are uneven and this report does not paper over it**: M0 has
-  1 rep per technique, M1/M2 have 3, M3 has only 2 (`run-001` is missing for all 4
-  techniques at M3 -- see `docs/gates/G1.md`, found while drafting that gate packet,
-  not something this report re-derives). The M3 column above is reps=2, not 3, for
-  every technique.
+- **M0 still has only 1 rep per technique** (M1/M2/M3 now all have the full 3). This
+  is explained, not mysterious -- T-3's early output-path bug caused real data loss
+  before the fix landed (E-026/E-027) -- but it's still a literal shortfall against
+  G1's "at least 3 reps" criterion, now the only one remaining. No decision has been
+  made yet on whether to backfill M0 the same way M3 just was.
 - **EvtxECmd is absent from this sweep.** It is Windows-only; this session has no VM
   access. The M0-only version of this report (superseded) also lacked EvtxECmd for
   M1/M2/M3 specifically because only `checker.py`'s already-digested verdicts were
