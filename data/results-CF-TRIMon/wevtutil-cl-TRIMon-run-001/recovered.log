@@ -1,0 +1,951 @@
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA082BA0
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA0849F8
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA086A08
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA087880
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA0883A0
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA088B70
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA089B50
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA08A9D0
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA08B9A8
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 174, in extract_chunk_records
+    record_xml = Evtx.Views.evtx_record_xml_view(record, cache=cache)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA082BA0
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA0849F8
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA086A08
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA087880
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA0883A0
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA088B70
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA089B50
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA08A9D0
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract.carvers:Unknown exception processing record at 0x1FA08B9A8
+Traceback (most recent call last):
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/carvers.py", line 215, in extract_chunk_templates
+    yield evtxtract.templates.get_template(record)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/evtxtract/templates.py", line 228, in get_template
+    record_xml = Evtx.Views.evtx_record_xml_view(record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 202, in evtx_record_xml_view
+    return render_root_node(record.root())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 189, in render_root_node
+    return render_root_node_with_subs(root_node, subs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 174, in render_root_node_with_subs
+    rec(c, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 124, in rec
+    rec(child, acc)
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 164, in rec
+    sub = render_root_node(sub.root())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Views.py", line 180, in render_root_node
+    for sub in root_node.substitutions():
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/BinaryParser.py", line 63, in __call__
+    cache[key] = self.func(*args, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 1031, in substitutions
+    val = get_variant_value(self._buf, self.offset() + ofs, self._chunk, self, type_, length=size)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zoro/.local/lib/python3.12/site-packages/Evtx/Nodes.py", line 471, in get_variant_value
+    TypeClass = types[type_]
+                ~~~~~^^^^^^^
+KeyError: 136
+INFO:evtxtract:too many templates for record at offset: 0x7a78520
+INFO:evtxtract:too many templates for record at offset: 0xec1a8c0
+INFO:evtxtract:too many templates for record at offset: 0xec1aba0
+INFO:evtxtract:too many templates for record at offset: 0xec1ad08
+INFO:evtxtract:too many templates for record at offset: 0xec1af38
+INFO:evtxtract:too many templates for record at offset: 0xec1b0a0
+INFO:evtxtract:too many templates for record at offset: 0xec1bdf8
+INFO:evtxtract:too many templates for record at offset: 0xec1d658
+INFO:evtxtract:too many templates for record at offset: 0xec1da78
+INFO:evtxtract:too many templates for record at offset: 0xec1e178
+INFO:evtxtract:too many templates for record at offset: 0xec1e4f0
+INFO:evtxtract:parse error for record at offset: 0xec1e9a8: Unexpected number of substitutions: 2130723913 at 0xec312d7
+INFO:evtxtract:parse error for record at offset: 0xec1ebf8: Unexpected number of substitutions: 2155806733 at 0xec31527
+INFO:evtxtract:too many templates for record at offset: 0xec1ef40
+INFO:evtxtract:too many templates for record at offset: 0xec1f6e8
+INFO:evtxtract:too many templates for record at offset: 0xec1f848
+INFO:evtxtract:too many templates for record at offset: 0xec1f9a8
+INFO:evtxtract:too many templates for record at offset: 0xec1fb08
+INFO:evtxtract:too many templates for record at offset: 0xec1fc68
+INFO:evtxtract:too many templates for record at offset: 0xec1fdc8
+INFO:evtxtract:too many templates for record at offset: 0xec1ff30
+INFO:evtxtract:too many templates for record at offset: 0xec21478
+INFO:evtxtract:too many templates for record at offset: 0xec22d20
+INFO:evtxtract:too many templates for record at offset: 0xec240b0
+INFO:evtxtract:too many templates for record at offset: 0xec24698
+INFO:evtxtract:too many templates for record at offset: 0xec25980
+INFO:evtxtract:too many templates for record at offset: 0x1033bf88
+INFO:evtxtract:too many templates for record at offset: 0x1033e998
+INFO:evtxtract:too many templates for record at offset: 0x1033eec8
+INFO:evtxtract:too many templates for record at offset: 0x1033efb8
+INFO:evtxtract:too many templates for record at offset: 0x1033f7b0
+INFO:evtxtract:no matching templates for record at offset: 0x11f98df8
+INFO:evtxtract:no matching templates for record at offset: 0x11ffac48
+INFO:evtxtract:no matching templates for record at offset: 0x11ffb0e0
+INFO:evtxtract:no matching templates for record at offset: 0x11ffcf90
+INFO:evtxtract:no matching templates for record at offset: 0x11ffd9a8
+INFO:evtxtract:no matching templates for record at offset: 0x11ffdb70
+INFO:evtxtract:no matching templates for record at offset: 0x11ffdfb8
+INFO:evtxtract:no matching templates for record at offset: 0x11ffe180
+INFO:evtxtract:no matching templates for record at offset: 0x11ffe378
+INFO:evtxtract:no matching templates for record at offset: 0x11ffe548
+INFO:evtxtract:no matching templates for record at offset: 0x11ffe768
+INFO:evtxtract:no matching templates for record at offset: 0x11ffe950
+INFO:evtxtract:no matching templates for record at offset: 0x11ffeb58
+INFO:evtxtract:no matching templates for record at offset: 0x11ffed30
+INFO:evtxtract:no matching templates for record at offset: 0x11ffef28
+INFO:evtxtract:no matching templates for record at offset: 0x11fff0f8
+INFO:evtxtract:no matching templates for record at offset: 0x11fff2f0
+INFO:evtxtract:no matching templates for record at offset: 0x11fff4c0
+INFO:evtxtract:no matching templates for record at offset: 0x11fff688
+INFO:evtxtract:no matching templates for record at offset: 0x11fff840
+INFO:evtxtract:no matching templates for record at offset: 0x11fffa40
+INFO:evtxtract:no matching templates for record at offset: 0x11fffc18
+INFO:evtxtract:no matching templates for record at offset: 0x12000038
+INFO:evtxtract:no matching templates for record at offset: 0x12000220
+INFO:evtxtract:no matching templates for record at offset: 0x120003e8
+INFO:evtxtract:no matching templates for record at offset: 0x12000608
+INFO:evtxtract:no matching templates for record at offset: 0x120007f0
+INFO:evtxtract:no matching templates for record at offset: 0x120009f8
+INFO:evtxtract:no matching templates for record at offset: 0x12000bd0
+INFO:evtxtract:no matching templates for record at offset: 0x12000dc8
+INFO:evtxtract:no matching templates for record at offset: 0x12000f98
+INFO:evtxtract:no matching templates for record at offset: 0x12001198
+INFO:evtxtract:no matching templates for record at offset: 0x12001370
+INFO:evtxtract:no matching templates for record at offset: 0x12001570
+INFO:evtxtract:no matching templates for record at offset: 0x12001748
+INFO:evtxtract:no matching templates for record at offset: 0x12001978
+INFO:evtxtract:no matching templates for record at offset: 0x12001b68
+INFO:evtxtract:no matching templates for record at offset: 0x12001d68
+INFO:evtxtract:no matching templates for record at offset: 0x12001f40
+INFO:evtxtract:no matching templates for record at offset: 0x12002160
+INFO:evtxtract:no matching templates for record at offset: 0x12002348
+INFO:evtxtract:no matching templates for record at offset: 0x12002520
+INFO:evtxtract:no matching templates for record at offset: 0x12002e38
+INFO:evtxtract:no matching templates for record at offset: 0x120036d0
+INFO:evtxtract:no matching templates for record at offset: 0x12003930
+INFO:evtxtract:no matching templates for record at offset: 0x120043b8
+INFO:evtxtract:no matching templates for record at offset: 0x12004c20
+INFO:evtxtract:no matching templates for record at offset: 0x12005150
+INFO:evtxtract:no matching templates for record at offset: 0x12006000
+INFO:evtxtract:no matching templates for record at offset: 0x12007eb8
+INFO:evtxtract:no matching templates for record at offset: 0x120081e8
+INFO:evtxtract:no matching templates for record at offset: 0x12008390
+INFO:evtxtract:no matching templates for record at offset: 0x12008530
+INFO:evtxtract:no matching templates for record at offset: 0x120086d8
+INFO:evtxtract:no matching templates for record at offset: 0x12008878
+INFO:evtxtract:no matching templates for record at offset: 0x12008bb0
+INFO:evtxtract:no matching templates for record at offset: 0x12008d50
+INFO:evtxtract:no matching templates for record at offset: 0x12008ef0
+INFO:evtxtract:no matching templates for record at offset: 0x12009090
+INFO:evtxtract:no matching templates for record at offset: 0x12009238
+INFO:evtxtract:no matching templates for record at offset: 0x120093f0
+INFO:evtxtract:no matching templates for record at offset: 0x120099b8
+INFO:evtxtract:no matching templates for record at offset: 0x12009b70
+INFO:evtxtract:no matching templates for record at offset: 0x120922d0
+INFO:evtxtract:no matching templates for record at offset: 0x12092908
+INFO:evtxtract:no matching templates for record at offset: 0x12092d88
+INFO:evtxtract:no matching templates for record at offset: 0x120948a8
+INFO:evtxtract:no matching templates for record at offset: 0x12094c20
+INFO:evtxtract:no matching templates for record at offset: 0x12094e00
+INFO:evtxtract:no matching templates for record at offset: 0x12094f80
+INFO:evtxtract:no matching templates for record at offset: 0x120950f8
+INFO:evtxtract:no matching templates for record at offset: 0x12095270
+INFO:evtxtract:no matching templates for record at offset: 0x120953e8
+INFO:evtxtract:no matching templates for record at offset: 0x12095560
+INFO:evtxtract:no matching templates for record at offset: 0x120956e0
+INFO:evtxtract:no matching templates for record at offset: 0x12095860
+INFO:evtxtract:no matching templates for record at offset: 0x120959e8
+INFO:evtxtract:no matching templates for record at offset: 0x12095bb8
+INFO:evtxtract:no matching templates for record at offset: 0x12095df0
+INFO:evtxtract:no matching templates for record at offset: 0x12096200
+INFO:evtxtract:no matching templates for record at offset: 0x12096880
+INFO:evtxtract:no matching templates for record at offset: 0x120969b8
+INFO:evtxtract:no matching templates for record at offset: 0x12096af0
+INFO:evtxtract:no matching templates for record at offset: 0x120979b0
+INFO:evtxtract:no matching templates for record at offset: 0x1897b2e8
+INFO:evtxtract:no matching templates for record at offset: 0x1897c5f0
+INFO:evtxtract:no matching templates for record at offset: 0x1897e1f8
+INFO:evtxtract:no matching templates for record at offset: 0x18982c68
+INFO:evtxtract:no matching templates for record at offset: 0x18986a20
+INFO:evtxtract:no matching templates for record at offset: 0x189883b8
+INFO:evtxtract:no matching templates for record at offset: 0x1898c2e8
+INFO:evtxtract:no matching templates for record at offset: 0x1898d5f0
+INFO:evtxtract:no matching templates for record at offset: 0x1898f1f8
+INFO:evtxtract:no matching templates for record at offset: 0x18993c68
+INFO:evtxtract:no matching templates for record at offset: 0x18997a20
+INFO:evtxtract:no matching templates for record at offset: 0x189993b8
+INFO:evtxtract:no matching templates for record at offset: 0x189aec48
+INFO:evtxtract:no matching templates for record at offset: 0x189af0e0
+INFO:evtxtract:no matching templates for record at offset: 0x189b0f90
+INFO:evtxtract:no matching templates for record at offset: 0x189b19a8
+INFO:evtxtract:no matching templates for record at offset: 0x189b1b70
+INFO:evtxtract:no matching templates for record at offset: 0x189b1fb8
+INFO:evtxtract:no matching templates for record at offset: 0x189b2180
+INFO:evtxtract:no matching templates for record at offset: 0x189b2378
+INFO:evtxtract:no matching templates for record at offset: 0x189b2548
+INFO:evtxtract:no matching templates for record at offset: 0x189b2768
+INFO:evtxtract:no matching templates for record at offset: 0x189b2950
+INFO:evtxtract:no matching templates for record at offset: 0x189b2b58
+INFO:evtxtract:no matching templates for record at offset: 0x189b2d30
+INFO:evtxtract:no matching templates for record at offset: 0x189b2f28
+INFO:evtxtract:no matching templates for record at offset: 0x189b30f8
+INFO:evtxtract:no matching templates for record at offset: 0x189b32f0
+INFO:evtxtract:no matching templates for record at offset: 0x189b34c0
+INFO:evtxtract:no matching templates for record at offset: 0x189b3688
+INFO:evtxtract:no matching templates for record at offset: 0x189b3840
+INFO:evtxtract:no matching templates for record at offset: 0x189b3a40
+INFO:evtxtract:no matching templates for record at offset: 0x189b3c18
+INFO:evtxtract:no matching templates for record at offset: 0x189b4038
+INFO:evtxtract:no matching templates for record at offset: 0x189b4220
+INFO:evtxtract:no matching templates for record at offset: 0x189b43e8
+INFO:evtxtract:no matching templates for record at offset: 0x189b4608
+INFO:evtxtract:no matching templates for record at offset: 0x189b47f0
+INFO:evtxtract:no matching templates for record at offset: 0x189b49f8
+INFO:evtxtract:no matching templates for record at offset: 0x189b4bd0
+INFO:evtxtract:no matching templates for record at offset: 0x189b4dc8
+INFO:evtxtract:no matching templates for record at offset: 0x189b4f98
+INFO:evtxtract:no matching templates for record at offset: 0x189b5198
+INFO:evtxtract:no matching templates for record at offset: 0x189b5370
+INFO:evtxtract:no matching templates for record at offset: 0x189b5570
+INFO:evtxtract:no matching templates for record at offset: 0x189b5748
+INFO:evtxtract:no matching templates for record at offset: 0x189b5978
+INFO:evtxtract:no matching templates for record at offset: 0x189b5b68
+INFO:evtxtract:no matching templates for record at offset: 0x189b5d68
+INFO:evtxtract:no matching templates for record at offset: 0x189b5f40
+INFO:evtxtract:no matching templates for record at offset: 0x189b6160
+INFO:evtxtract:no matching templates for record at offset: 0x189b6348
+INFO:evtxtract:no matching templates for record at offset: 0x189b6520
+INFO:evtxtract:no matching templates for record at offset: 0x189b6e38
+INFO:evtxtract:no matching templates for record at offset: 0x189b76d0
+INFO:evtxtract:no matching templates for record at offset: 0x189b7930
+INFO:evtxtract:no matching templates for record at offset: 0x189b83b8
+INFO:evtxtract:no matching templates for record at offset: 0x189b8c20
+INFO:evtxtract:no matching templates for record at offset: 0x189b9150
+INFO:evtxtract:no matching templates for record at offset: 0x189ba000
+INFO:evtxtract:no matching templates for record at offset: 0x189bbeb8
+INFO:evtxtract:no matching templates for record at offset: 0x189bc1e8
+INFO:evtxtract:no matching templates for record at offset: 0x189bc390
+INFO:evtxtract:no matching templates for record at offset: 0x189bc530
+INFO:evtxtract:no matching templates for record at offset: 0x189bc6d8
+INFO:evtxtract:no matching templates for record at offset: 0x189bc878
+INFO:evtxtract:no matching templates for record at offset: 0x189bcbb0
+INFO:evtxtract:no matching templates for record at offset: 0x189bcd50
+INFO:evtxtract:no matching templates for record at offset: 0x189bcef0
+INFO:evtxtract:no matching templates for record at offset: 0x189bd090
+INFO:evtxtract:no matching templates for record at offset: 0x189bd238
+INFO:evtxtract:no matching templates for record at offset: 0x189bd3f0
+INFO:evtxtract:no matching templates for record at offset: 0x189bd9b8
+INFO:evtxtract:no matching templates for record at offset: 0x189bdb70
+INFO:evtxtract:too many templates for record at offset: 0x18d28630
+INFO:evtxtract:too many templates for record at offset: 0x18d288c0
+INFO:evtxtract:too many templates for record at offset: 0x18d29510
+INFO:evtxtract:too many templates for record at offset: 0x18d29708
+INFO:evtxtract:too many templates for record at offset: 0x18d29f00
+INFO:evtxtract:too many templates for record at offset: 0x18d2a0f8
+INFO:evtxtract:too many templates for record at offset: 0x18d2acb8
+INFO:evtxtract:too many templates for record at offset: 0x18d2aeb0
+INFO:evtxtract:too many templates for record at offset: 0x18d2ba70
+INFO:evtxtract:too many templates for record at offset: 0x18d2bc68
+INFO:evtxtract:too many templates for record at offset: 0x18d2c460
+INFO:evtxtract:too many templates for record at offset: 0x18d2c658
+INFO:evtxtract:too many templates for record at offset: 0x18d2ce50
+INFO:evtxtract:too many templates for record at offset: 0x18d2d048
+INFO:evtxtract:too many templates for record at offset: 0x18d2d840
+INFO:evtxtract:too many templates for record at offset: 0x18d2da38
+INFO:evtxtract:too many templates for record at offset: 0x18d36080
+INFO:evtxtract:too many templates for record at offset: 0x18d36228
+INFO:evtxtract:too many templates for record at offset: 0x18d363d0
+INFO:evtxtract:too many templates for record at offset: 0x18d36578
+INFO:evtxtract:too many templates for record at offset: 0x18d36720
+INFO:evtxtract:too many templates for record at offset: 0x18d36948
+INFO:evtxtract:too many templates for record at offset: 0x18d36da0
+INFO:evtxtract:too many templates for record at offset: 0x18d36f48
+INFO:evtxtract:too many templates for record at offset: 0x18d370f0
+INFO:evtxtract:too many templates for record at offset: 0x18d37318
+INFO:evtxtract:too many templates for record at offset: 0x18d37770
+INFO:evtxtract:too many templates for record at offset: 0x18d37918
+INFO:evtxtract:too many templates for record at offset: 0x18d37ac0
+INFO:evtxtract:too many templates for record at offset: 0x18d37c68
+INFO:evtxtract:too many templates for record at offset: 0x18d37e10
+INFO:evtxtract:too many templates for record at offset: 0x18d38038
+INFO:evtxtract:too many templates for record at offset: 0x18d38490
+INFO:evtxtract:too many templates for record at offset: 0x18d38638
+INFO:evtxtract:too many templates for record at offset: 0x18d387e0
+INFO:evtxtract:too many templates for record at offset: 0x18d38988
+INFO:evtxtract:too many templates for record at offset: 0x18d38b30
+INFO:evtxtract:too many templates for record at offset: 0x18d38d58
+INFO:evtxtract:too many templates for record at offset: 0x18d391b0
+INFO:evtxtract:too many templates for record at offset: 0x18d39358
+INFO:evtxtract:too many templates for record at offset: 0x18d39500
+INFO:evtxtract:too many templates for record at offset: 0x18d39728
+INFO:evtxtract:too many templates for record at offset: 0x18d39b80
+INFO:evtxtract:too many templates for record at offset: 0x18d39d28
+INFO:evtxtract:too many templates for record at offset: 0x18d39ed0
+INFO:evtxtract:too many templates for record at offset: 0x18d3a0f8
+INFO:evtxtract:too many templates for record at offset: 0x18d3a550
+INFO:evtxtract:too many templates for record at offset: 0x18d3a6f8
+INFO:evtxtract:too many templates for record at offset: 0x18d3a8a0
+INFO:evtxtract:too many templates for record at offset: 0x18d3aac8
+INFO:evtxtract:too many templates for record at offset: 0x18d3af20
+INFO:evtxtract:no matching templates for record at offset: 0x18d9cc48
+INFO:evtxtract:no matching templates for record at offset: 0x18d9d0e0
+INFO:evtxtract:no matching templates for record at offset: 0x18d9ef90
+INFO:evtxtract:no matching templates for record at offset: 0x18d9f9a8
+INFO:evtxtract:no matching templates for record at offset: 0x18d9fb70
+INFO:evtxtract:no matching templates for record at offset: 0x18d9ffb8
+INFO:evtxtract:no matching templates for record at offset: 0x18da0180
+INFO:evtxtract:no matching templates for record at offset: 0x18da0378
+INFO:evtxtract:no matching templates for record at offset: 0x18da0548
+INFO:evtxtract:no matching templates for record at offset: 0x18da0768
+INFO:evtxtract:no matching templates for record at offset: 0x18da0950
+INFO:evtxtract:no matching templates for record at offset: 0x18da0b58
+INFO:evtxtract:no matching templates for record at offset: 0x18da0d30
+INFO:evtxtract:no matching templates for record at offset: 0x18da0f28
+INFO:evtxtract:no matching templates for record at offset: 0x18da10f8
+INFO:evtxtract:no matching templates for record at offset: 0x18da12f0
+INFO:evtxtract:no matching templates for record at offset: 0x18da14c0
+INFO:evtxtract:no matching templates for record at offset: 0x18da1688
+INFO:evtxtract:no matching templates for record at offset: 0x18da1840
+INFO:evtxtract:no matching templates for record at offset: 0x18da1a40
+INFO:evtxtract:no matching templates for record at offset: 0x18da1c18
+INFO:evtxtract:no matching templates for record at offset: 0x18da2038
+INFO:evtxtract:no matching templates for record at offset: 0x18da2220
+INFO:evtxtract:no matching templates for record at offset: 0x18da23e8
+INFO:evtxtract:no matching templates for record at offset: 0x18da2608
+INFO:evtxtract:no matching templates for record at offset: 0x18da27f0
+INFO:evtxtract:no matching templates for record at offset: 0x18da29f8
+INFO:evtxtract:no matching templates for record at offset: 0x18da2bd0
+INFO:evtxtract:no matching templates for record at offset: 0x18da2dc8
+INFO:evtxtract:no matching templates for record at offset: 0x18da2f98
+INFO:evtxtract:no matching templates for record at offset: 0x18da3198
+INFO:evtxtract:no matching templates for record at offset: 0x18da3370
+INFO:evtxtract:no matching templates for record at offset: 0x18da3570
+INFO:evtxtract:no matching templates for record at offset: 0x18da3748
+INFO:evtxtract:no matching templates for record at offset: 0x18da3978
+INFO:evtxtract:no matching templates for record at offset: 0x18da3b68
+INFO:evtxtract:no matching templates for record at offset: 0x18da3d68
+INFO:evtxtract:no matching templates for record at offset: 0x18da3f40
+INFO:evtxtract:no matching templates for record at offset: 0x18da4160
+INFO:evtxtract:no matching templates for record at offset: 0x18da4348
+INFO:evtxtract:no matching templates for record at offset: 0x18da4520
+INFO:evtxtract:no matching templates for record at offset: 0x18da4e38
+INFO:evtxtract:no matching templates for record at offset: 0x18da56d0
+INFO:evtxtract:no matching templates for record at offset: 0x18da5930
+INFO:evtxtract:no matching templates for record at offset: 0x18da63b8
+INFO:evtxtract:no matching templates for record at offset: 0x18da6c20
+INFO:evtxtract:no matching templates for record at offset: 0x18da7150
+INFO:evtxtract:no matching templates for record at offset: 0x18da8000
+INFO:evtxtract:no matching templates for record at offset: 0x18da9eb8
+INFO:evtxtract:no matching templates for record at offset: 0x18daa1e8
+INFO:evtxtract:no matching templates for record at offset: 0x18daa390
+INFO:evtxtract:no matching templates for record at offset: 0x18daa530
+INFO:evtxtract:no matching templates for record at offset: 0x18daa6d8
+INFO:evtxtract:no matching templates for record at offset: 0x18daa878
+INFO:evtxtract:no matching templates for record at offset: 0x18daabb0
+INFO:evtxtract:no matching templates for record at offset: 0x18daad50
+INFO:evtxtract:no matching templates for record at offset: 0x18daaef0
+INFO:evtxtract:no matching templates for record at offset: 0x18dab090
+INFO:evtxtract:no matching templates for record at offset: 0x18dab238
+INFO:evtxtract:no matching templates for record at offset: 0x18dab3f0
+INFO:evtxtract:no matching templates for record at offset: 0x18dab9b8
+INFO:evtxtract:no matching templates for record at offset: 0x18dabb70
+INFO:evtxtract:too many templates for record at offset: 0x1c8007f0
+INFO:evtxtract:too many templates for record at offset: 0x1c802cc8
+INFO:evtxtract:too many templates for record at offset: 0x1c805140
+INFO:evtxtract:too many templates for record at offset: 0x1c80a0d8
+INFO:evtxtract:too many templates for record at offset: 0x1c80dad0
+INFO:evtxtract:too many templates for record at offset: 0x1f0100d8
+INFO:evtxtract:too many templates for record at offset: 0x1f013ad0
+INFO:evtxtract:too many templates for record at offset: 0x201eaa60
+INFO:evtxtract:too many templates for record at offset: 0x201eace8
+INFO:evtxtract:too many templates for record at offset: 0x201eaf70
+INFO:evtxtract:too many templates for record at offset: 0x201eb708
+INFO:evtxtract:too many templates for record at offset: 0x201ebb80
+INFO:evtxtract:too many templates for record at offset: 0x201ec008
+INFO:evtxtract:too many templates for record at offset: 0x201ec1f0
+INFO:evtxtract:too many templates for record at offset: 0x201ec730
+INFO:evtxtract:too many templates for record at offset: 0x201ec9c0
+INFO:evtxtract:too many templates for record at offset: 0x201ecee0
+INFO:evtxtract:too many templates for record at offset: 0x201ed168
+INFO:evtxtract:too many templates for record at offset: 0x201ed908
+INFO:evtxtract:too many templates for record at offset: 0x201edd78
+INFO:evtxtract:too many templates for record at offset: 0x201edf60
+INFO:evtxtract:too many templates for record at offset: 0x201ee1e8
+INFO:evtxtract:too many templates for record at offset: 0x201ee6f8
+INFO:evtxtract:too many templates for record at offset: 0x201f0070
+INFO:evtxtract:too many templates for record at offset: 0x201f05c8
+INFO:evtxtract:too many templates for record at offset: 0x201f0850
+INFO:evtxtract:too many templates for record at offset: 0x201f0ad8
+INFO:evtxtract:too many templates for record at offset: 0x201f1270
+INFO:evtxtract:too many templates for record at offset: 0x201f16e8
+INFO:evtxtract:too many templates for record at offset: 0x201f1b70
+INFO:evtxtract:too many templates for record at offset: 0x201f1d58
+INFO:evtxtract:too many templates for record at offset: 0x201f2298
+INFO:evtxtract:too many templates for record at offset: 0x201f2528
+INFO:evtxtract:too many templates for record at offset: 0x201f2a48
+INFO:evtxtract:too many templates for record at offset: 0x201f2cd0
+INFO:evtxtract:too many templates for record at offset: 0x201f3630
+INFO:evtxtract:too many templates for record at offset: 0x201f3aa0
+INFO:evtxtract:too many templates for record at offset: 0x201f3c88
+INFO:evtxtract:too many templates for record at offset: 0x1e8777638
+INFO:evtxtract:too many templates for record at offset: 0x1e8777bc0
+INFO:evtxtract:too many templates for record at offset: 0x1e8777d78
+INFO:evtxtract:too many templates for record at offset: 0x1e87795a8
+INFO:evtxtract:too many templates for record at offset: 0x1e877ac50
+INFO:evtxtract:too many templates for record at offset: 0x1e877b1d8
+INFO:evtxtract:too many templates for record at offset: 0x1e877b390
+INFO:evtxtract:too many templates for record at offset: 0x1e877cbc0
+INFO:evtxtract:too many templates for record at offset: 0x1e877e268
+INFO:evtxtract:too many templates for record at offset: 0x1e877e7f0
+INFO:evtxtract:too many templates for record at offset: 0x1e877e9a8
+INFO:evtxtract:too many templates for record at offset: 0x1e87801d8
+INFO:evtxtract:too many templates for record at offset: 0x1e8781880
+INFO:evtxtract:too many templates for record at offset: 0x1e8781e08
+INFO:evtxtract:too many templates for record at offset: 0x1e8781fc0
+INFO:evtxtract:parse error for record at offset: 0x1fa082ba0: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa0849f8: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa086a08: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa087880: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa0883a0: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa088b70: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa089b50: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa08a9d0: Unexpected substitution type: 0x88
+INFO:evtxtract:parse error for record at offset: 0x1fa08b9a8: Unexpected substitution type: 0x88
+INFO:root:recovered 15958 complete records
+INFO:root:recovered 353 incomplete records
