@@ -1,0 +1,18 @@
+technique,configuration,n_runs,runs_with_any_recovery,recoverable_fraction,ci_low_95,ci_high_95
+clear-eventlog,M0,3,0,0.0,0.0,0.0
+clear-eventlog,M1,3,0,0.0,0.0,0.0
+clear-eventlog,M2,3,0,0.0,0.0,0.0
+clear-eventlog,M3,3,0,0.0,0.0,0.0
+invoke-phant0m,M0,3,0,0.0,0.0,0.0
+invoke-phant0m,M1,3,0,0.0,0.0,0.0
+invoke-phant0m,M2,3,0,0.0,0.0,0.0
+invoke-phant0m,M3,3,0,0.0,0.0,0.0
+mimikatz-clear,M0,3,0,0.0,0.0,0.0
+mimikatz-clear,M1,3,0,0.0,0.0,0.0
+mimikatz-clear,M2,3,0,0.0,0.0,0.0
+mimikatz-clear,M3,3,0,0.0,0.0,0.0
+wevtutil-cl,M0,3,0,0.0,0.0,0.0
+wevtutil-cl,M1,3,0,0.0,0.0,0.0
+wevtutil-cl,M2,3,0,0.0,0.0,0.0
+wevtutil-cl,M3,3,0,0.0,0.0,0.0
+wevtutil-cl,TRIM-on (raw-disk),3,"1 (fresh evidence SURVIVED, i.e. TRIM did NOT eliminate it)",0.333,0.000,1.000
