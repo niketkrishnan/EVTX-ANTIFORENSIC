@@ -106,14 +106,19 @@ would let an investigator answer each question the same way the ledger does.
    get right if it recovers that record at all, since a wrong answer here would mean
    a tool reported a ledgered pre-clear record with a timestamp/ordering that
    contradicts the ledger, not just a miss.
-2. **CQ-2**: "How many distinct logon events (`category: logon`) occurred before the
-   clear, per the ledger's own de-duplicated `header_record_id` set (see
-   `docs/LEDGER_INTEGRITY_FINDINGS.md` for why raw counts over-count)?" Answer key:
-   computed per-run from `ledger_pretampering_ids()` filtered to `category ==
-   "logon"` (`src/adapters/base.py`).
-3. **CQ-3**: "What was the last `process_creation` event recorded before the clear?"
-   Answer key: the `pre_tampering_events` entry with `category ==
-   "process_creation"` and the highest `header_record_id`/`time_created_utc`.
+2. **CQ-2 [SUPERSEDED -- see `experiments/Q1-case-questions/RESULTS.md`]**: "How many
+   distinct logon events (`category: logon`) occurred before the clear..." Found,
+   on first execution, to be unanswerable as worded: the ledger's `logon` category
+   tracks only a handful of deliberately-placed test markers, not a census of real
+   logons, so a tool's natural (correct) answer -- every real logon it finds -- can
+   never match. Corrected wording: "was the specific planted `logon`-category
+   marker (by its `header_record_id`/`marker_id`) recovered?", matching CQ-1's
+   per-event framing rather than a population count.
+3. **CQ-3 [SUPERSEDED -- same issue as CQ-2]**: "What was the last `process_creation`
+   event recorded before the clear?" Same flaw: a tool's last recovered
+   process-creation event is almost always real, unrelated activity, not the
+   planted marker. Corrected wording: "was the specific planted `process_creation`
+   marker recovered?"
 4. **CQ-4** (Invoke-Phant0m specific, given its non-destructive finding): "Did any
    event logging stop occurring after the technique ran, even though the log file
    itself was never cleared?" Answer key: yes for every Invoke-Phant0m run (ledger's
